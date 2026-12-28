@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오픽 IH 연습장</title>
+<meta name="theme-color" content="#ffd23f"><meta name="mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f'/%3E%3Cg fill='%231c1b2e'%3E%3Crect x='11' y='36' width='8' height='14' rx='4'/%3E%3Crect x='23' y='28' width='8' height='22' rx='4'/%3E%3Crect x='35' y='20' width='8' height='30' rx='4'/%3E%3C/g%3E%3Crect x='47' y='11' width='8' height='39' rx='4' fill='%23e5383b'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161618);--ink:light-dark(#1c1b2e,#f2f1ee);--sub:light-dark(#5b5a6c,#a9a8b3);--line:light-dark(#e3e2e8,#34343a);--soft:light-dark(#f5f4f7,#222226);--sun:#ffd23f;--sunink:#1c1b2e;--red:light-dark(#d22b30,#ff6b6b);--redbg:#d22b30;--mark:light-dark(#fff0b8,#4a3f12);--ok:light-dark(#0b6b57,#5fd3b8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:0 16px 110px}
+h1{font-size:30px;line-height:1.2;margin:0;letter-spacing:-.02em}h2{font-size:20px;line-height:1.3;margin:32px 0 10px;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 4px}
+p{margin:6px 0}.sub{color:var(--sub);font-size:14px}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4a7dff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button .ic{vertical-align:-5px}.it .ic,nav .ic{vertical-align:baseline}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.rec{background:var(--redbg);color:#fff;border-color:var(--redbg)}.full{width:100%}.big{min-height:54px;font-size:17px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.g{flex:1}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
+textarea{min-height:120px;line-height:1.55;resize:vertical}label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}
+.band{background:var(--sun);color:var(--sunink);margin:0 calc(50% - 50vw);padding:18px calc(50vw - 50%) 20px}.band .sub{color:#4b431c}
+.top{display:flex;align-items:center;gap:6px;padding:12px 0;margin-bottom:4px}.top h1{font-size:21px;flex:1}.top button{border:0;padding:8px;background:none}
+.list{border-top:1px solid var(--line)}.it{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;text-align:left;font-weight:400;min-height:56px}.it b{display:block}.it .g{flex:1}
+.tag{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--soft);white-space:nowrap}.tag.y{background:var(--mark)}.tag.r{background:var(--redbg);color:#fff}.tag.k{color:var(--ok)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:2px;margin:10px 0}.seg button{flex:1;border:0;background:none;padding:6px 4px;font-size:14px;min-height:44px}.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px #0003}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -16px;padding-inline:16px}.chips button{flex:none;font-size:14px;border-radius:99px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.box{background:var(--soft);border-radius:14px;padding:16px;margin:12px 0}
+.en{font-size:17px;line-height:1.55;word-break:normal}.ko{color:var(--sub);font-size:14px;line-height:1.5}mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}.bar i.w{background:var(--redbg)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:140px;border:0;background:none;padding:4px 0;font-size:13px;display:grid;justify-items:center;gap:1px;color:var(--sub);min-height:52px}nav button[aria-current=page]{color:var(--ink);font-weight:800}nav svg,.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:9;font-size:15px}#toast:empty{display:none}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:13px 0;font-weight:600;min-height:44px}details>div{padding:0 0 14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wave{display:flex;align-items:flex-end;gap:6px;height:128px;margin:14px 0 0}.wave div{flex:1;display:grid;align-content:end;justify-items:center;height:100%;font-size:13px;font-weight:600;gap:4px}.wave i{display:block;width:100%;max-width:44px;border-radius:99px;background:#1c1b2e2e}.wave .on i{background:#1c1b2e}.wave .goal i{background:var(--redbg)}
+.task{display:flex;align-items:center;gap:12px}.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}.dot.d{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.skill{display:grid;grid-template-columns:104px 1fr 34px;gap:10px;align-items:center;font-size:14px;margin:9px 0}.skill b{text-align:right}
+.ln{padding:12px 0;border-bottom:1px solid var(--line)}.ln.now{background:var(--mark);margin:0 -10px;padding-inline:10px;border-radius:10px}.ln .row{margin-top:6px}.ln button{font-size:14px}.sec{font-size:13px;font-weight:700;color:var(--sub);margin:16px 0 0}
+.hide{filter:blur(7px);user-select:none}.miss{color:var(--red);text-decoration:underline}
+.card{min-height:250px;display:grid;place-content:center;text-align:center;border-radius:20px;background:var(--sun);color:var(--sunink);padding:24px 18px;width:100%;border:0;font-weight:400}.card .ko{color:#4b431c}.card .q{font-size:25px;font-weight:700;line-height:1.35}
+.clock{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1}
+.chk{list-style:none;padding:0;margin:8px 0}.chk li{display:grid;grid-template-columns:26px 1fr;padding:7px 0;border-bottom:1px solid var(--line)}.chk li::before{content:"✓";font-weight:800;color:var(--ok)}.chk li.x::before{content:"!";color:var(--red);padding-left:4px}
+.nums{display:flex;gap:4px;flex-wrap:wrap}.nums span{width:26px;height:26px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:13px}.nums .d{background:var(--mark)}.nums .n{background:var(--ink);color:var(--bg)}
+.surv{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:4px}.surv label{display:flex;gap:8px;align-items:center;margin:0;min-height:44px;font-weight:400;font-size:15px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--redbg);flex:none}
+audio{width:100%;margin-top:8px}.fb{white-space:pre-wrap;font-size:15px;word-break:normal}
+</style></head><body>
+<main id="app"></main>
+<nav id="nav" aria-label="메뉴"></nav><div id="toast" role="status"></div>
+<script>
+{
+/* ===== 학습 자료 =====
+ 스크립트 줄: "단계+수준|영어|한국어"  단계 i 도입 b 배경 h 하이라이트 e 마무리 / 수준 1 기초 2 IH 3 AL
+ *별표* 는 내 이야기로 바꿀 부분 */
+const TOPICS = {
+ intro:['자기소개','기본',0], home:['거주지','선택',11], movie:['영화','선택',14], music:['음악','선택',11], cafe:['카페','선택',9],
+ park:['공원 · 걷기 · 조깅','선택',14], trip:['국내 · 해외여행','선택',10], stay:['집에서 보내는 휴가','선택',5], shop:['쇼핑','선택',6], tv:['TV 프로그램','선택',0],
+ beach:['해변','선택',4], work:['직장 · 학교','선택',5], cook:['요리','선택',2], bike:['자전거','선택',2], bar:['바(Bar)','돌발',3],
+ tech:['기술 · 전자기기','돌발',10], recy:['재활용','돌발',6], appt:['약속 · 예약','돌발',6], bank:['은행','돌발',5], trans:['교통수단','돌발',5], net:['인터넷','돌발',5],
+ health:['건강 · 병원','돌발',5], weather:['날씨','돌발',3], fashion:['패션','돌발',3], hotel:['호텔','돌발',3], food:['음식점 · 음식','돌발',2], holiday:['명절','돌발',2], free:['자유시간','돌발',2], industry:['산업','돌발',1], salon:['미용실','돌발',1]
+};
+const TYPES = {desc:'묘사',rout:'루틴',exp:'경험',cmp:'비교',ask:'질문하기',fix:'문제 해결',iss:'이슈',self:'소개'};
+// [id, 주제, 유형, 영어 질문, 한국어 질문, 스크립트 줄]
+const SCRIPTS = [
+['self','intro','self',"Let's start the interview. Tell me something about yourself.","자기소개를 해 주세요.",[
+"i1|Hi, my name is *(your name)*, and I'm a *mechanical engineering* student.|안녕하세요, 저는 기계공학과 학생입니다.",
+"b1|I live in *a college dormitory in Seoul*.|서울에 있는 대학 기숙사에 살아요.",
+"b2|These days, I spend most of my time *in the lab*, so I'm pretty busy.|요즘은 대부분의 시간을 연구실에서 보내서 꽤 바빠요.",
+"h1|In my free time, I like *watching movies and running in the park*.|시간이 나면 영화를 보거나 공원에서 뛰는 걸 좋아해요.",
+"e1|That's about it. Nice to meet you.|대충 이 정도예요. 만나서 반가워요."]],
+['home-d','home','desc',"I'd like to know where you live. What does your home look like? Describe your favorite room in detail.","사는 곳이 어떤 모습인가요? 가장 좋아하는 방을 자세히 묘사해 주세요.",[
+"i1|I live in *a college dormitory*.|저는 대학 기숙사에 살아요.",
+"b1|My room is *a studio-style room*, so it's an all-in-one space.|제 방은 원룸 형식이라 모든 게 한 공간에 있어요.",
+"b2|It's fully furnished, which means it already comes with *a cozy bed and a study desk*.|가구가 다 갖춰져 있어서 아늑한 침대와 책상이 이미 있어요.",
+"b1|Right next to the entrance, there is *a private bathroom*.|현관 바로 옆에는 개인 욕실이 있어요.",
+"h1|It's not huge, but it's a decent size for me.|크지는 않지만 저한테는 적당한 크기예요.",
+"h2|My favorite spot is *the desk by the window*, because I can see *the whole campus* while I study.|가장 좋아하는 자리는 창가 책상이에요. 공부하면서 캠퍼스 전체를 볼 수 있거든요.",
+"h3|Having said that, the walls are fairly thin, so I sometimes hear my neighbor's alarm before my own.|그렇긴 하지만 벽이 꽤 얇아서, 제 알람보다 옆방 알람을 먼저 들을 때도 있어요.",
+"e1|So yeah, I really love my room because it's perfect for *studying and relaxing*.|그래서 저는 제 방이 정말 좋아요. 공부하고 쉬기에 딱이거든요."]],
+['home-r','home','rout',"What do you usually do at home? Tell me about your typical day at home, on weekdays and weekends.","집에서 보통 무엇을 하나요? 평일과 주말의 일상을 말해 주세요.",[
+"i1|On weekdays, I don't spend much time at home.|평일에는 집에서 시간을 많이 보내지 않아요.",
+"b1|I usually wake up at *seven*, take a shower, and go to *the lab*.|보통 7시에 일어나 샤워하고 연구실에 가요.",
+"b1|When I come back in the evening, I eat dinner and *watch YouTube*.|저녁에 돌아오면 저녁을 먹고 유튜브를 봐요.",
+"b2|After that, I tidy up my desk and make a short to-do list for the next day.|그다음엔 책상을 정리하고 다음 날 할 일을 짧게 적어요.",
+"h1|On weekends, it's totally different, because I can sleep in.|주말은 완전히 달라요. 늦잠을 잘 수 있거든요.",
+"h2|I do my laundry, clean my room, and then *watch a movie* in bed.|빨래하고 방을 청소한 다음 침대에서 영화를 봐요.",
+"h3|If I have enough energy left, I'll go for a run, but to tell you the truth, that only happens about half the time.|기운이 남으면 뛰러 가는데, 솔직히 절반 정도만 그래요.",
+"e1|That's pretty much my routine at home.|집에서의 일상은 대충 이래요."]],
+['home-e','home','exp',"Tell me about a problem you had at home. What happened, and how did you deal with it?","집에서 겪었던 문제를 말해 주세요. 무슨 일이 있었고 어떻게 해결했나요?",[
+"i1|I remember one problem I had in my room *last winter*.|지난겨울 제 방에서 있었던 문제가 기억나요.",
+"b1|One night, the heater suddenly stopped working.|어느 날 밤, 난방기가 갑자기 멈췄어요.",
+"b1|It was freezing, so I couldn't sleep at all.|너무 추워서 한숨도 못 잤어요.",
+"b2|I turned it off and on several times, but nothing happened.|여러 번 껐다 켜 봤지만 아무 변화가 없었어요.",
+"h1|The next morning, I called the dormitory office and explained the problem.|다음 날 아침, 기숙사 사무실에 전화해서 문제를 설명했어요.",
+"h2|A repairman came in the afternoon, and he fixed it in only ten minutes.|오후에 수리 기사님이 오셨고, 10분 만에 고쳐 주셨어요.",
+"h2|It turned out that a small part was broken.|알고 보니 작은 부품 하나가 고장 나 있었어요.",
+"h3|What caught me off guard was that my neighbor had had the same problem a week earlier but hadn't told anyone.|당황스러웠던 건, 옆방 사람도 일주일 전에 같은 문제를 겪었는데 아무한테도 말하지 않았다는 거예요.",
+"e1|I was so relieved when the room got warm again.|방이 다시 따뜻해졌을 때 정말 안심됐어요.",
+"e2|Since then, I've reported problems right away instead of waiting.|그 뒤로는 기다리지 않고 바로바로 신고해요."]],
+['home-c','home','cmp',"Compare the home you live in now with the home you lived in as a child. How are they different?","지금 사는 집과 어릴 때 살던 집을 비교해 주세요.",[
+"i1|My home now is very different from my childhood home.|지금 집은 어릴 때 살던 집과 많이 달라요.",
+"b1|When I was young, I lived in *a big apartment* with my family.|어렸을 때는 가족과 큰 아파트에 살았어요.",
+"b1|It was always noisy, but it was warm and fun.|늘 시끄러웠지만 따뜻하고 재미있었어요.",
+"b2|My mom used to cook dinner every evening, and we ate together at the table.|엄마가 매일 저녁을 해 주셨고, 식탁에 모여 함께 먹었어요.",
+"h1|Now, I live alone in *a small dormitory room*.|지금은 작은 기숙사 방에 혼자 살아요.",
+"h2|It's quiet and convenient, whereas my old home was full of people.|옛날 집은 사람으로 가득했던 반면, 지금은 조용하고 편리해요.",
+"h3|Back then I couldn't wait to have my own space, but now that I have it, I've come to realize how much I took those dinners for granted.|그때는 나만의 공간을 빨리 갖고 싶었는데, 막상 갖고 보니 그 저녁 식사를 얼마나 당연하게 여겼는지 깨달았어요.",
+"e1|I like my place now, but I sometimes miss my old home.|지금 집도 좋지만 가끔 옛날 집이 그리워요."]],
+['movie-d','movie','desc',"You indicated that you like watching movies. What kinds of movies do you enjoy, and why?","어떤 종류의 영화를 좋아하고, 왜 좋아하나요?",[
+"i1|I really enjoy watching *sci-fi movies with incredible visual effects*.|시각 효과가 뛰어난 SF 영화를 정말 좋아해요.",
+"b2|These movies usually have a grand scale and amazing cinematography.|이런 영화는 보통 규모가 크고 영상미가 훌륭해요.",
+"b1|For me, a great movie doesn't need famous actors.|저한테 좋은 영화는 유명한 배우가 꼭 필요하지 않아요.",
+"b1|If the visual effects are good, I really enjoy it.|시각 효과가 좋으면 정말 재미있게 봐요.",
+"h1|For example, *Avatar* is one of my all-time favorite films.|예를 들어 아바타는 제 인생 영화 중 하나예요.",
+"h2|It has lots of *unique creatures, beautiful landscapes, and epic battles between humans and aliens*.|독특한 생명체, 아름다운 풍경, 인간과 외계인의 거대한 전투가 나와요.",
+"h3|If I watched a movie like that at home, I might even get bored, but in a theater, the massive screen makes everything feel real.|그런 영화를 집에서 보면 지루할지도 모르지만, 극장에서는 거대한 화면 덕분에 모든 게 진짜처럼 느껴져요.",
+"e1|That's exactly why I love watching sci-fi movies on a big screen.|그래서 저는 SF 영화를 큰 화면으로 보는 걸 좋아해요."]],
+['movie-r','movie','rout',"What do you usually do before, during, and after you go to the movies?","영화를 보기 전, 보는 동안, 본 후에 보통 무엇을 하나요?",[
+"i1|I usually go to the movies *once a month* with *my friend*.|보통 한 달에 한 번 친구와 영화를 보러 가요.",
+"b1|First, I check the reviews and book the tickets on my phone.|먼저 후기를 확인하고 휴대폰으로 표를 예매해요.",
+"b1|Then, we meet at the theater and buy *some popcorn*.|그다음 극장에서 만나 팝콘을 사요.",
+"b2|I always choose a seat in the middle, because the sound is best there.|소리가 가장 좋아서 항상 가운데 자리를 골라요.",
+"h1|During the movie, I turn off my phone and just focus.|영화를 보는 동안은 휴대폰을 끄고 집중해요.",
+"h2|After the movie, we go to a café nearby and talk about our favorite scenes.|영화가 끝나면 근처 카페에 가서 좋았던 장면을 이야기해요.",
+"h3|Sometimes we completely disagree about the ending, and that ends up being the best part of the day.|가끔 결말에 대해 의견이 완전히 갈리는데, 그게 그날 가장 재미있는 부분이 되기도 해요.",
+"e1|That's what I usually do when I go to the movies.|영화 보러 가면 보통 이렇게 해요."]],
+['movie-e','movie','exp',"Tell me about a memorable movie you saw. What was it about, and what made it so special?","기억에 남는 영화를 말해 주세요. 무엇이 특별했나요?",[
+"i1|The most memorable movie I've seen is *Avatar*.|가장 기억에 남는 영화는 아바타예요.",
+"b1|I saw it *a few years ago* with *my friend*.|몇 년 전에 친구와 봤어요.",
+"b1|We went to a big theater and watched it in 3D.|큰 극장에 가서 3D로 봤어요.",
+"b2|At first, I didn't expect much, because I didn't know the story.|처음에는 줄거리를 몰라서 기대를 별로 안 했어요.",
+"h1|But when the movie started, I was blown away.|그런데 영화가 시작되자 완전히 감탄했어요.",
+"h1|The colors were so beautiful, and everything looked real.|색감이 정말 아름다웠고 모든 게 진짜 같았어요.",
+"h2|My heart was pounding during the last battle, and I totally forgot about my popcorn.|마지막 전투 장면에서는 심장이 쿵쾅거렸고 팝콘은 완전히 잊어버렸어요.",
+"h3|By the time the lights came back on, almost three hours had passed, but it felt like thirty minutes.|불이 다시 켜졌을 때는 거의 세 시간이 지나 있었는데, 30분처럼 느껴졌어요.",
+"e1|It was such a memorable experience.|정말 기억에 남는 경험이었어요.",
+"e2|Ever since then, I've been a huge fan of sci-fi movies.|그 뒤로 저는 SF 영화의 열렬한 팬이 됐어요."]],
+['movie-a','movie','desc',"Who is your favorite actor or actress? Describe him or her in detail.","좋아하는 배우는 누구인가요? 자세히 묘사해 주세요.",[
+"i1|My favorite actor is *Robert Downey Jr.*|제가 가장 좋아하는 배우는 로버트 다우니 주니어예요.",
+"b1|He is famous for playing *unique and charismatic* characters.|개성 있고 카리스마 있는 역할로 유명해요.",
+"b2|Some of his hit films include *Sherlock Holmes and Oppenheimer*.|흥행작으로는 셜록 홈즈와 오펜하이머가 있어요.",
+"h1|But of course, my favorite role is *Iron Man*.|하지만 역시 제가 가장 좋아하는 역할은 아이언맨이에요.",
+"h2|RDJ even won an Oscar for his role in *Oppenheimer*.|RDJ는 오펜하이머 역할로 오스카상까지 받았어요.",
+"h3|What amazes me is that he can be so funny in one film and so cold in the next.|놀라운 건 한 영화에서는 그렇게 웃기다가 다음 영화에서는 그렇게 차가울 수 있다는 거예요.",
+"h1|I also like that he is very witty in real life.|실제로도 재치 있다는 점도 좋아요.",
+"e1|I hope he keeps making great movies for many years.|앞으로도 오래 좋은 영화를 만들면 좋겠어요."]],
+['tv-d','tv','desc',"What is your favorite TV show? What is it about, and why do you like it?","좋아하는 TV 프로그램은 무엇이고, 왜 좋아하나요?",[
+"i1|My favorite TV show is *The Genius*.|제가 가장 좋아하는 TV 프로그램은 더 지니어스예요.",
+"b1|It's *an old Korean reality survival show*.|오래된 한국 서바이벌 예능이에요.",
+"b1|It ended a long time ago, but I still watch the reruns online.|오래전에 끝났지만 아직도 온라인으로 재방송을 봐요.",
+"b2|In the show, famous people play complex mind games to win prize money.|유명인들이 상금을 걸고 복잡한 두뇌 게임을 해요.",
+"h1|I love it because it's super exciting and full of unexpected twists.|정말 흥미진진하고 반전이 가득해서 좋아해요.",
+"h2|You never know who to trust, so every episode is really intense.|누구를 믿어야 할지 모르니까 매회 정말 긴장돼요.",
+"h3|Even though I already know who wins, I still notice new strategies every time I watch it again.|누가 이기는지 이미 아는데도, 다시 볼 때마다 새로운 전략이 보여요.",
+"e1|That's why it's still my all-time favorite show.|그래서 지금도 제 인생 프로그램이에요."]],
+['music-d','music','desc',"What kinds of music do you like to listen to? Who is your favorite singer or composer?","어떤 음악을 좋아하나요? 좋아하는 가수는 누구인가요?",[
+"i1|I like many kinds of music, but my favorite is *ballads*.|여러 음악을 좋아하지만 발라드를 가장 좋아해요.",
+"b1|The melodies are calm, so they help me relax.|멜로디가 잔잔해서 마음이 편해져요.",
+"b2|On top of that, the lyrics are easy to relate to.|게다가 가사도 공감하기 쉬워요.",
+"h1|My favorite singer is *IU*, because her voice is really warm.|가장 좋아하는 가수는 아이유예요. 목소리가 정말 따뜻하거든요.",
+"h2|She writes many of her own songs, and they sound like short stories.|직접 쓴 곡이 많은데, 짧은 이야기처럼 들려요.",
+"h3|When I'm stressed out about my research, one song on the way home is usually enough to change my mood.|연구 때문에 스트레스를 받을 때, 집에 가는 길에 한 곡만 들어도 기분이 바뀌곤 해요.",
+"e1|So yeah, that's the kind of music I like.|제가 좋아하는 음악은 이런 거예요."]],
+['music-r','music','rout',"When and where do you usually listen to music? What device do you use?","보통 언제, 어디서, 어떤 기기로 음악을 듣나요?",[
+"i1|I listen to music almost every day.|거의 매일 음악을 들어요.",
+"b1|I usually use my phone and *wireless earphones*.|보통 휴대폰과 무선 이어폰을 써요.",
+"b1|In the morning, I listen to *upbeat songs* on my way to school.|아침에는 학교 가는 길에 신나는 노래를 들어요.",
+"b2|They wake me up better than coffee.|커피보다 잠이 더 잘 깨요.",
+"h1|When I study, I listen to music without lyrics.|공부할 때는 가사 없는 음악을 들어요.",
+"h2|That's because I can't focus if I hear someone singing.|누가 노래하는 소리가 들리면 집중이 안 되거든요.",
+"h3|Whenever I go for a run, I switch to something faster, since the beat keeps me from slowing down.|뛰러 갈 때는 더 빠른 곡으로 바꿔요. 박자 덕분에 느려지지 않거든요.",
+"e1|So music is a big part of my daily life.|그래서 음악은 제 일상에서 큰 부분이에요."]],
+['music-e','music','exp',"Tell me about a time you listened to live music or went to a concert. What was it like?","라이브 음악을 듣거나 콘서트에 갔던 경험을 말해 주세요.",[
+"i1|I went to a concert with *my friend* *last year*.|작년에 친구와 콘서트에 갔어요.",
+"b1|It was *an outdoor concert near the Han River*.|한강 근처에서 열린 야외 콘서트였어요.",
+"b1|When we arrived, there were already tons of people.|도착했을 때 이미 사람이 엄청 많았어요.",
+"b2|We waited in line for an hour, so I was a bit tired at first.|한 시간 동안 줄을 서서 처음에는 좀 피곤했어요.",
+"h1|But when the singer came out, everyone started screaming.|그런데 가수가 나오자 모두 소리를 지르기 시작했어요.",
+"h1|I sang along to every song, and I had so much fun.|모든 노래를 따라 불렀고 정말 재미있었어요.",
+"h2|Then, out of the blue, it started to rain, but nobody left.|그러다 갑자기 비가 오기 시작했는데 아무도 자리를 뜨지 않았어요.",
+"h3|We were completely soaked by the end, and somehow that made it even better.|끝날 때는 다 젖어 있었는데, 어쩐지 그래서 더 좋았어요.",
+"e1|I was over the moon that night.|그날 밤 정말 날아갈 듯이 기뻤어요.",
+"e2|Looking back, it was one of the best days of that year.|돌이켜 보면 그해 최고의 날 중 하나였어요."]],
+['cafe-d','cafe','desc',"Describe a café you often visit. Where is it, and what does it look like?","자주 가는 카페를 묘사해 주세요.",[
+"i1|There is *a small café near my school* that I often visit.|학교 근처에 자주 가는 작은 카페가 있어요.",
+"b1|It's only *five minutes* away, so it's really convenient.|5분 거리밖에 안 돼서 정말 편해요.",
+"b1|It has *big windows and wooden tables*.|큰 창문과 나무 테이블이 있어요.",
+"b2|They always play soft music, so the atmosphere is relatively quiet.|늘 잔잔한 음악을 틀어서 분위기가 비교적 조용해요.",
+"h1|I usually order *an iced Americano*, because it's cheap and tastes good.|보통 아이스 아메리카노를 시켜요. 싸고 맛있거든요.",
+"h2|The owner remembers my order, which makes me feel welcome.|사장님이 제 주문을 기억해 주셔서 환영받는 느낌이 들어요.",
+"h3|It does get crowded during exam season, though, so I try to get there before ten.|시험 기간에는 붐비기 때문에 10시 전에 가려고 해요.",
+"e1|That's why it's my favorite place to study.|그래서 제가 가장 좋아하는 공부 장소예요."]],
+['cafe-r','cafe','rout',"What do you usually do when you go to a café? Tell me step by step.","카페에 가면 보통 무엇을 하는지 순서대로 말해 주세요.",[
+"i1|I go to a café *two or three times a week*.|일주일에 두세 번 카페에 가요.",
+"b1|First, I look for a seat *near a window*.|먼저 창가 자리를 찾아요.",
+"b1|Then, I order a drink and take out my laptop.|그다음 음료를 시키고 노트북을 꺼내요.",
+"b2|I put in my earphones and work for about two hours.|이어폰을 끼고 두 시간쯤 작업해요.",
+"h1|When I get tired, I take a break and check my phone.|피곤하면 쉬면서 휴대폰을 봐요.",
+"h2|If I'm with a friend, we end up talking more than studying.|친구랑 같이 있으면 결국 공부보다 이야기를 더 많이 해요.",
+"h3|Before I leave, I always wipe the table, since I used to work part-time and I know how annoying it can be.|나가기 전에 꼭 테이블을 닦아요. 아르바이트를 해 봐서 그게 얼마나 번거로운지 알거든요.",
+"e1|That's pretty much what I do at a café.|카페에서는 대충 이렇게 해요."]],
+['cafe-e','cafe','exp',"Tell me about something memorable that happened at a café.","카페에서 있었던 기억에 남는 일을 말해 주세요.",[
+"i1|Something funny happened at a café *a few months ago*.|몇 달 전에 카페에서 재미있는 일이 있었어요.",
+"b1|I was working on *a report*, and I was really tired.|보고서를 쓰고 있었고 정말 피곤했어요.",
+"b1|I ordered a coffee and waited at my table.|커피를 시키고 자리에서 기다렸어요.",
+"b2|When my order was ready, I picked it up without checking the name.|주문이 나왔을 때 이름을 확인하지 않고 가져왔어요.",
+"h1|I took a sip, and it was *hot chocolate*!|한 모금 마셨는데 핫초코였어요!",
+"h2|At that moment, a woman came up to me and said, \"Excuse me, I think that's mine.\"|그 순간 한 여자분이 다가와서 \"저기요, 그거 제 것 같은데요\"라고 했어요.",
+"h1|I was so embarrassed, so I said sorry and bought her a new one.|너무 창피해서 사과하고 새로 사 드렸어요.",
+"h3|Luckily, she burst out laughing and told me she had done the exact same thing the week before.|다행히 그분은 웃음을 터뜨리며 자기도 지난주에 똑같은 실수를 했다고 했어요.",
+"e1|It was kind of awkward, but it's a funny memory now.|좀 어색했지만 지금은 재미있는 추억이에요.",
+"e2|Since then, I've always checked the name on the cup.|그 뒤로는 항상 컵에 적힌 이름을 확인해요."]],
+['park-d','park','desc',"Describe a park you like to visit. What does it look like, and what can people do there?","자주 가는 공원을 묘사해 주세요.",[
+"i1|I often go to *a park near my dormitory*.|기숙사 근처 공원에 자주 가요.",
+"b1|It's pretty big, and there are lots of trees.|꽤 크고 나무가 많아요.",
+"b1|There is *a small lake* in the middle of the park.|공원 한가운데에 작은 호수가 있어요.",
+"b2|A running path goes all the way around the lake, so many people jog there.|호수를 빙 둘러 달리기 길이 있어서 많은 사람이 조깅해요.",
+"h1|I like it because the air is fresh and it's quiet.|공기가 맑고 조용해서 좋아해요.",
+"h2|In spring, the cherry blossoms are just breathtaking.|봄에는 벚꽃이 숨 막히게 아름다워요.",
+"h3|In the evening you'll see older couples walking, kids on bikes, and students like me trying to forget about their deadlines.|저녁이면 산책하는 노부부, 자전거 타는 아이들, 저처럼 마감을 잊으려는 학생들을 볼 수 있어요.",
+"e1|It's a great place to clear my head.|머리를 식히기에 정말 좋은 곳이에요."]],
+['park-r','park','rout',"How often do you go for a walk or a run? What is your usual routine?","얼마나 자주 걷거나 뛰나요? 평소 루틴을 말해 주세요.",[
+"i1|I go running *twice a week*, usually in the evening.|일주일에 두 번, 보통 저녁에 뛰어요.",
+"b1|First, I change my clothes and put on my running shoes.|먼저 옷을 갈아입고 러닝화를 신어요.",
+"b1|Then, I walk to the park and stretch for five minutes.|그다음 공원까지 걸어가서 5분간 스트레칭해요.",
+"b2|I start slowly, and then I speed up little by little.|천천히 시작해서 조금씩 속도를 올려요.",
+"h1|I usually run for *thirty minutes* while listening to music.|보통 음악을 들으며 30분 정도 뛰어요.",
+"h2|After that, I sit on a bench and drink some water.|그 후에는 벤치에 앉아 물을 마셔요.",
+"h3|On days when I really don't feel like running, I just tell myself to walk for ten minutes, and I almost always end up running anyway.|정말 뛰기 싫은 날에는 10분만 걷자고 하는데, 결국 거의 항상 뛰게 돼요.",
+"e1|It really helps me relieve stress.|스트레스 푸는 데 정말 도움이 돼요."]],
+['park-e','park','exp',"Tell me about a memorable experience you had while walking, jogging, or visiting a park.","걷거나 뛰다가, 또는 공원에서 있었던 기억에 남는 일을 말해 주세요.",[
+"i1|I had a memorable experience at the park *last fall*.|지난가을 공원에서 기억에 남는 일이 있었어요.",
+"b1|I was running around the lake, just like any other day.|여느 날처럼 호수 주변을 뛰고 있었어요.",
+"b1|All of a sudden, a small dog ran up to me.|갑자기 작은 강아지 한 마리가 저한테 달려왔어요.",
+"b2|It had a leash, but I couldn't see the owner anywhere.|목줄은 있었는데 주인은 어디에도 보이지 않았어요.",
+"h1|I stopped running and looked for the owner.|저는 뛰는 걸 멈추고 주인을 찾았어요.",
+"h2|About ten minutes later, a little girl came running, and she was crying.|10분쯤 지나 어린 여자아이가 울면서 뛰어왔어요.",
+"h1|When she saw the dog, she hugged it and smiled.|강아지를 보자 껴안고 웃었어요.",
+"h3|Her mother kept thanking me and insisted on buying me a drink, even though I hadn't really done much.|제가 별로 한 것도 없는데, 아이 어머니는 계속 고맙다며 음료수를 꼭 사 주겠다고 하셨어요.",
+"e1|It was heartwarming, and it really made my day.|마음이 따뜻해졌고, 덕분에 그날 정말 행복했어요."]],
+['trip-d','trip','desc',"Describe a place you like to travel to. What does it look like, and why do you like it?","좋아하는 여행지를 묘사해 주세요.",[
+"i1|My favorite place to visit in Korea is *Busan*.|한국에서 가장 좋아하는 여행지는 부산이에요.",
+"b1|It's a big city, but it has beautiful beaches.|큰 도시지만 아름다운 해변이 있어요.",
+"b1|From Seoul, it takes *about three hours by train*.|서울에서 기차로 세 시간쯤 걸려요.",
+"b2|You can see the ocean and tall buildings at the same time, which is pretty unique.|바다와 높은 건물을 동시에 볼 수 있는데, 꽤 독특해요.",
+"h1|The food is amazing too, especially *the seafood*.|음식도 정말 맛있어요. 특히 해산물이요.",
+"h2|You can't go wrong with the raw fish at the local market.|동네 시장의 회는 언제 먹어도 실패가 없어요.",
+"h3|What I like most, though, is walking along the beach at night, when the bridge lights up and the crowds are gone.|하지만 제일 좋은 건 밤에 해변을 걷는 거예요. 다리에 불이 켜지고 사람들이 빠진 시간에요.",
+"e1|If you have a chance, you should definitely visit.|기회가 되면 꼭 가 보세요."]],
+['trip-r','trip','rout',"What do you usually do to prepare for a trip? What things do you pack?","여행 준비는 보통 어떻게 하나요? 무엇을 챙기나요?",[
+"i1|When I plan a trip, I always start with *the budget*.|여행 계획을 세울 때는 항상 예산부터 정해요.",
+"b1|First, I book *the train and the hotel* online.|먼저 기차와 호텔을 온라인으로 예약해요.",
+"b1|Then, I look for good restaurants on my phone.|그다음 휴대폰으로 맛집을 찾아요.",
+"b2|I save them all on a map, so I don't waste time later.|나중에 시간을 낭비하지 않게 지도에 다 저장해 둬요.",
+"h1|The day before the trip, I pack *my clothes, a charger, and some medicine*.|여행 전날에는 옷, 충전기, 약을 챙겨요.",
+"h2|I also check the weather so that I can bring the right clothes.|알맞은 옷을 가져가려고 날씨도 확인해요.",
+"h3|I used to plan every single hour, but having tried it, I now leave at least one afternoon completely empty.|예전에는 시간 단위로 다 계획했는데, 겪어 보니 이제는 최소 하루 오후는 완전히 비워 둬요.",
+"e1|That's how I usually get ready for a trip.|보통 이렇게 여행을 준비해요."]],
+['trip-e','trip','exp',"Tell me about a memorable trip. What happened, and why was it unforgettable?","기억에 남는 여행을 말해 주세요. 무슨 일이 있었나요?",[
+"i1|My most memorable trip was to *Jeju Island*.|가장 기억에 남는 여행은 제주도예요.",
+"b1|I went there *two years ago* with *my friends*.|2년 전에 친구들과 갔어요.",
+"b1|On the first day, the weather was perfect, so we went to the beach.|첫날은 날씨가 완벽해서 해변에 갔어요.",
+"b2|But the next morning, there was a storm, and all the flights were canceled.|그런데 다음 날 아침 폭풍이 와서 모든 비행기가 취소됐어요.",
+"h1|At first, we were really worried, because we had classes.|처음에는 수업이 있어서 정말 걱정했어요.",
+"h1|We found a small guesthouse and stayed one more night.|작은 게스트하우스를 찾아 하룻밤 더 묵었어요.",
+"h2|The owner cooked dinner for us, and we played board games until midnight.|주인분이 저녁을 해 주셨고, 우리는 자정까지 보드게임을 했어요.",
+"h3|If the flight hadn't been canceled, we would never have had that night, and it's the part we still talk about.|비행기가 취소되지 않았다면 그 밤은 없었을 텐데, 우리가 지금도 이야기하는 게 바로 그날이에요.",
+"e1|It was stressful at first, but it turned into a great memory.|처음에는 스트레스였지만 좋은 추억이 됐어요."]],
+['stay-r','stay','rout',"You said you spend your vacation at home. What do you usually do during your vacation?","집에서 보내는 휴가에는 보통 무엇을 하나요?",[
+"i1|When I have a vacation, I usually stay at home.|휴가 때는 보통 집에 있어요.",
+"b1|I just want to relax, because I'm always busy.|늘 바빠서 그냥 쉬고 싶거든요.",
+"b1|I sleep in, order some food, and watch *movies*.|늦잠 자고, 음식을 시키고, 영화를 봐요.",
+"b2|I also catch up on things like laundry and cleaning.|밀린 빨래와 청소도 해요.",
+"h1|In the evening, I meet *a friend* or go for a run.|저녁에는 친구를 만나거나 뛰러 가요.",
+"h2|It saves money, and I don't have to deal with crowds or traffic.|돈도 아끼고, 인파나 교통 체증을 겪지 않아도 돼요.",
+"h3|Some people say it's a waste of a vacation, but if I'm being honest, I come back with far more energy than after a trip.|휴가를 낭비한다는 사람도 있지만, 솔직히 여행 다녀온 뒤보다 훨씬 힘이 나요.",
+"e1|That's why I like spending my vacation at home.|그래서 집에서 휴가 보내는 걸 좋아해요."]],
+['stay-e','stay','exp',"Tell me about the last vacation you spent at home. What did you do each day?","최근 집에서 보낸 휴가를 말해 주세요.",[
+"i1|*Last summer*, I spent a whole week at home.|지난여름에 일주일을 통째로 집에서 보냈어요.",
+"b1|On the first day, I slept until noon and did nothing.|첫날은 정오까지 자고 아무것도 안 했어요.",
+"b1|The next day, I cleaned my room and threw away tons of old stuff.|다음 날은 방을 청소하고 오래된 물건을 잔뜩 버렸어요.",
+"b2|While I was cleaning, I found an old photo album under my bed.|청소하다가 침대 밑에서 오래된 앨범을 발견했어요.",
+"h1|I sat on the floor and looked at the photos for an hour.|바닥에 앉아 한 시간 동안 사진을 봤어요.",
+"h2|Then I sent some of them to my old friends, and we decided to meet that weekend.|그러고 옛 친구들에게 몇 장 보냈고, 그 주말에 만나기로 했어요.",
+"h3|One thing led to another, and we ended up having dinner together for the first time in five years.|그러다 보니 5년 만에 함께 저녁을 먹게 됐어요.",
+"e1|I didn't go anywhere, but it was a really meaningful vacation.|아무 데도 안 갔지만 정말 의미 있는 휴가였어요."]],
+['shop-r','shop','rout',"Tell me about your shopping habits. Where do you go, and what do you usually buy?","쇼핑 습관을 말해 주세요. 어디서 무엇을 사나요?",[
+"i1|These days, I do most of my shopping online.|요즘은 쇼핑을 거의 온라인으로 해요.",
+"b1|It's fast and cheap, and I don't have to go out.|빠르고 싸고, 나갈 필요가 없거든요.",
+"b1|I usually buy *daily items and snacks*.|보통 생필품과 간식을 사요.",
+"b2|Before I buy something, I compare prices and read the reviews.|사기 전에 가격을 비교하고 후기를 읽어요.",
+"h1|But when I buy clothes, I go to *a store near my school*.|하지만 옷을 살 때는 학교 근처 가게에 가요.",
+"h2|That's because I want to try them on first.|먼저 입어 보고 싶거든요.",
+"h3|I've come to realize that photos can be misleading, especially when it comes to size.|사진은 실제와 다를 수 있다는 걸 알게 됐어요. 특히 사이즈가요.",
+"e1|So I use both, depending on what I need.|그래서 필요에 따라 둘 다 이용해요."]],
+['shop-e','shop','exp',"Tell me about a problem you had while shopping. What happened, and how did you solve it?","쇼핑하다 겪은 문제를 말해 주세요. 어떻게 해결했나요?",[
+"i1|I had a problem with online shopping *last month*.|지난달 온라인 쇼핑에서 문제가 있었어요.",
+"b1|I ordered *a pair of running shoes*, and I was really excited.|러닝화를 주문했고 정말 기대했어요.",
+"b1|But when I opened the box, the size was wrong.|그런데 상자를 열어 보니 사이즈가 잘못 와 있었어요.",
+"b2|I checked my order, and it was clearly their mistake.|주문 내역을 확인했더니 분명히 그쪽 실수였어요.",
+"h1|I called customer service and explained the situation.|고객센터에 전화해서 상황을 설명했어요.",
+"h2|At first, they told me to pay for the return, so I was pretty frustrated.|처음에는 반품비를 내라고 해서 꽤 답답했어요.",
+"h1|I sent them a photo, and they finally apologized.|사진을 보냈더니 마침내 사과했어요.",
+"h3|In the end, they not only sent me the right size but also gave me a discount coupon for my trouble.|결국 맞는 사이즈를 보내 줬을 뿐 아니라, 불편을 끼쳤다며 할인 쿠폰도 줬어요.",
+"e1|It was such a pain, but I was relieved in the end.|정말 번거로웠지만 결국 안심했어요.",
+"e2|Since that day, I've always taken a photo when I open a package.|그날 이후로 택배를 열 때 항상 사진을 찍어요."]],
+['recy-d','recy','desc',"How does recycling work in your country? What kinds of things do people recycle?","당신의 나라에서는 재활용을 어떻게 하나요?",[
+"i1|In Korea, recycling is a part of everyday life.|한국에서 재활용은 일상의 일부예요.",
+"b1|People separate *paper, plastic, glass, and cans*.|사람들은 종이, 플라스틱, 유리, 캔을 나눠요.",
+"b1|Every apartment building has a recycling area.|아파트마다 분리수거장이 있어요.",
+"b2|There is a separate bin for food waste too.|음식물 쓰레기통도 따로 있어요.",
+"h1|We have to wash bottles and remove the labels.|병을 씻고 라벨을 떼야 해요.",
+"h2|If you don't follow the rules, you may have to pay a fine.|규칙을 지키지 않으면 벌금을 낼 수도 있어요.",
+"h3|Visitors are often surprised by how strict it is, but most Koreans don't think twice about it.|외국인들은 얼마나 엄격한지 보고 놀라곤 하지만, 대부분의 한국인은 당연하게 여겨요.",
+"e1|It takes some time, but it's good for the environment.|시간은 좀 걸리지만 환경에 좋아요."]],
+['recy-r','recy','rout',"How do you recycle at home? Tell me what you do step by step.","집에서 재활용을 어떻게 하는지 순서대로 말해 주세요.",[
+"i1|I recycle *once a week*, usually on *Sunday*.|일주일에 한 번, 보통 일요일에 재활용을 해요.",
+"b1|I keep two boxes in my room, one for paper and one for plastic.|방에 상자 두 개를 두는데, 하나는 종이용, 하나는 플라스틱용이에요.",
+"b1|First, I wash the bottles and take off the labels.|먼저 병을 씻고 라벨을 떼요.",
+"b2|Then, I flatten the delivery boxes to save space.|그다음 공간을 줄이려고 택배 상자를 납작하게 접어요.",
+"h1|After that, I take everything down to the recycling area.|그 후 전부 분리수거장으로 가지고 내려가요.",
+"h2|I put each item in the right bin, and it takes about ten minutes.|하나씩 맞는 통에 넣는데 10분쯤 걸려요.",
+"h3|The tricky part is packaging made of mixed materials, so I sometimes have to look it up.|까다로운 건 여러 재질이 섞인 포장이라, 가끔 찾아봐야 해요.",
+"e1|It's a simple routine, but I feel good afterward.|간단한 일이지만 하고 나면 기분이 좋아요."]],
+['recy-e','recy','exp',"Tell me about a memorable experience you had with recycling.","재활용과 관련해 기억에 남는 경험을 말해 주세요.",[
+"i1|I made a mistake with recycling when I first moved into *the dormitory*.|기숙사에 처음 들어왔을 때 재활용 실수를 했어요.",
+"b1|I didn't know the rules, so I put everything in one bag.|규칙을 몰라서 전부 한 봉지에 넣었어요.",
+"b1|I left the bag outside and went to class.|봉지를 밖에 두고 수업에 갔어요.",
+"h1|When I came back, there was a note on my door.|돌아와 보니 문에 쪽지가 붙어 있었어요.",
+"h2|It said, \"Please separate your trash,\" and my bag was right next to it.|\"쓰레기를 분리해 주세요\"라고 적혀 있었고, 바로 옆에 제 봉지가 있었어요.",
+"h1|I was so ashamed that I did it again right away.|너무 부끄러워서 바로 다시 했어요.",
+"h3|I later found out that the note was from the guy next door, and believe it or not, we became good friends.|나중에 알고 보니 옆방 친구가 쓴 쪽지였는데, 믿기 어렵겠지만 우리는 좋은 친구가 됐어요.",
+"e1|After that, I never made the same mistake again.|그 뒤로 같은 실수는 다시 하지 않았어요."]],
+['tech-d','tech','desc',"What kinds of technology do people in your country use? What device do you use the most?","사람들이 어떤 기술을 쓰나요? 가장 많이 쓰는 기기는 무엇인가요?",[
+"i1|In Korea, almost everyone has a smartphone.|한국에서는 거의 모든 사람이 스마트폰을 갖고 있어요.",
+"b1|I use my phone for everything, from *banking* to *shopping*.|저는 은행 일부터 쇼핑까지 모든 걸 휴대폰으로 해요.",
+"b1|I don't even carry a wallet these days.|요즘은 지갑도 안 들고 다녀요.",
+"b2|I can pay, take the subway, and show my ID with just one device.|기기 하나로 결제하고, 지하철을 타고, 신분증도 보여 줄 수 있어요.",
+"h1|I also use *my laptop* a lot, because I write reports.|보고서를 써야 해서 노트북도 많이 써요.",
+"h2|As an engineering student, I use it for *3D design and data analysis* as well.|공대생이라 3D 설계와 데이터 분석에도 써요.",
+"h3|It's incredibly convenient, but it also means that if my battery dies, I literally can't do anything.|굉장히 편리하지만, 배터리가 나가면 말 그대로 아무것도 못 한다는 뜻이기도 해요.",
+"e1|So I can't imagine my life without technology.|그래서 기술 없는 삶은 상상할 수 없어요."]],
+['tech-e','tech','exp',"Tell me about a time when a device you were using broke or didn't work. What did you do?","쓰던 기기가 고장 났던 경험을 말해 주세요.",[
+"i1|*My laptop* broke *last semester*, and it was a nightmare.|지난 학기에 노트북이 고장 났는데 정말 악몽이었어요.",
+"b1|I was writing *a report* that was due the next day.|다음 날까지 내야 하는 보고서를 쓰고 있었어요.",
+"b1|Suddenly, the screen went black.|갑자기 화면이 까매졌어요.",
+"b2|I tried everything I could think of, but it wouldn't turn on.|생각나는 건 다 해 봤지만 켜지지 않았어요.",
+"h1|I was sweating, and my heart was pounding.|땀이 나고 심장이 쿵쾅거렸어요.",
+"h1|I ran to the library and used a computer there.|도서관으로 뛰어가서 거기 컴퓨터를 썼어요.",
+"h2|Luckily, I had saved half of the file online, so I only had to rewrite the rest.|다행히 파일 절반을 온라인에 저장해 둬서 나머지만 다시 쓰면 됐어요.",
+"h3|I submitted it at 11:58, two minutes before the deadline, and I have never felt so relieved in my life.|마감 2분 전인 11시 58분에 제출했는데, 살면서 그렇게 안도한 적이 없어요.",
+"e1|Since then, I've always backed up my files.|그 뒤로는 항상 파일을 백업해요."]],
+['bank-r','bank','rout',"What do people usually do when they visit a bank? Tell me about the process.","은행에 가면 보통 무엇을 하나요? 과정을 말해 주세요.",[
+"i1|I don't go to the bank often, because I use a banking app.|은행 앱을 써서 은행에 자주 가지는 않아요.",
+"b1|But when I go, I take a number first and wait.|하지만 가면 먼저 번호표를 뽑고 기다려요.",
+"b1|When my number comes up, I go to the counter.|제 번호가 나오면 창구로 가요.",
+"b2|I show my ID and explain what I need.|신분증을 보여 주고 필요한 걸 설명해요.",
+"h1|For example, I go there to *open an account or exchange money*.|예를 들면 계좌를 만들거나 환전하러 가요.",
+"h2|The whole thing usually takes about thirty minutes, but most of that is waiting.|보통 전부 30분쯤 걸리는데, 대부분은 기다리는 시간이에요.",
+"h3|Banks close at four, so for people who work full-time, it's actually quite a challenge to get there.|은행은 4시에 닫아서, 직장인들은 사실 가기가 꽤 힘들어요.",
+"e1|That's why most people prefer mobile banking.|그래서 대부분 모바일 뱅킹을 선호해요."]],
+['trans-d','trans','desc',"How do people in your country get around? What kind of transportation do you usually use?","사람들은 어떻게 이동하나요? 주로 어떤 교통수단을 이용하나요?",[
+"i1|In Seoul, most people use the subway or the bus.|서울에서는 대부분 지하철이나 버스를 타요.",
+"b1|I usually take *the subway*, because it's fast and always on time.|저는 빠르고 늘 제시간에 와서 보통 지하철을 타요.",
+"b1|It's also cheap, so it's perfect for students.|싸기도 해서 학생들에게 딱이에요.",
+"b2|You can transfer between the subway and the bus with the same card.|같은 카드로 지하철과 버스를 갈아탈 수 있어요.",
+"h1|The only problem is rush hour.|유일한 문제는 출퇴근 시간이에요.",
+"h2|It gets so crowded that you can hardly move.|너무 붐벼서 거의 움직일 수가 없어요.",
+"h3|That's why I leave home twenty minutes early, even if it means getting less sleep.|그래서 잠을 덜 자더라도 20분 일찍 집을 나서요.",
+"e1|Overall, public transportation in Seoul is really convenient.|전반적으로 서울의 대중교통은 정말 편리해요."]],
+['rp-ask','cafe','ask',"I'm going to give you a situation to act out. A new café has opened near your home. Call the café and ask three or four questions about it.","상황극: 집 근처에 새 카페가 생겼습니다. 전화해서 서너 가지를 물어보세요.",[
+"i1|Hi, I'm calling to ask a few questions about *your café*.|안녕하세요, 카페에 대해 몇 가지 여쭤보려고 전화했어요.",
+"b1|First, what time do you open and close?|먼저, 몇 시에 열고 닫나요?",
+"b1|Second, do you have *Wi-Fi and power outlets*?|둘째로, 와이파이와 콘센트가 있나요?",
+"b2|I'm asking because I'm planning to study there for a few hours.|거기서 몇 시간 공부할 생각이라 여쭤보는 거예요.",
+"h1|Also, what is your most popular drink?|그리고 가장 인기 있는 음료는 뭔가요?",
+"h2|One more thing. Is there any discount for students?|하나만 더요. 학생 할인이 있나요?",
+"h3|Oh, that's great to hear. In that case, would it be possible to reserve a table for this Saturday?|아, 잘됐네요. 그러면 이번 토요일에 자리를 예약할 수 있을까요?",
+"e1|Okay, thank you so much for your help. See you soon!|네, 도와주셔서 정말 감사해요. 곧 뵐게요!"]],
+['rp-fix','appt','fix',"I'm sorry, but there is a problem you need to resolve. You made plans with a friend, but you can't make it. Call your friend, explain the situation, and suggest two or three alternatives.","상황극: 친구와 약속이 있는데 갈 수 없습니다. 전화해서 설명하고 대안을 두세 가지 제시하세요.",[
+"i1|Hi, it's me. I'm really sorry, but I have some bad news.|안녕, 나야. 정말 미안한데 안 좋은 소식이 있어.",
+"b1|I don't think I can make it *tonight*.|오늘 밤에 못 갈 것 같아.",
+"b1|*My laptop broke*, and I have to finish my report by tomorrow.|노트북이 고장 났는데 내일까지 보고서를 끝내야 해.",
+"b2|I feel terrible, because I know you were looking forward to it.|네가 기대했던 걸 알아서 정말 미안해.",
+"h1|How about meeting *this Saturday* instead?|대신 이번 토요일에 만나는 건 어때?",
+"h1|Or, if you're busy, we can have lunch on Sunday.|아니면 네가 바쁘면 일요일에 점심을 먹어도 좋고.",
+"h2|If you've already bought the tickets, I'll pay you back, of course.|이미 표를 샀으면 물론 내가 돈 줄게.",
+"h3|Another option would be to ask Minsu to go with you tonight, so the ticket doesn't go to waste.|다른 방법으로는, 표를 버리지 않게 오늘 밤 민수한테 같이 가자고 해도 되고.",
+"e1|Let me know what works for you. Dinner is on me!|언제가 좋은지 알려 줘. 저녁은 내가 살게!"]],
+['rp-exp','appt','exp',"That's the end of the situation. Have you ever had to cancel or change plans? Tell me what happened.","약속을 취소하거나 바꿔야 했던 경험을 말해 주세요.",[
+"i1|Yes, it happened to me *a few months ago*.|네, 몇 달 전에 그런 일이 있었어요.",
+"b1|I had plans to have dinner with *an old friend*.|오랜 친구와 저녁을 먹기로 했어요.",
+"b1|But that afternoon, I got really sick.|그런데 그날 오후에 몸이 많이 아팠어요.",
+"b2|I had a fever, and I couldn't even get out of bed.|열이 나서 침대에서 일어날 수도 없었어요.",
+"h1|I called him and said I was sorry.|친구에게 전화해서 미안하다고 했어요.",
+"h2|I thought he would be upset, but he just told me to get some rest.|화낼 줄 알았는데 그냥 푹 쉬라고 하더라고요.",
+"h1|An hour later, he came to my place with some hot soup.|한 시간 뒤에 따뜻한 국을 들고 저희 집에 왔어요.",
+"h3|I got a lump in my throat, because he had traveled an hour just to bring me that soup.|그 국을 갖다주려고 한 시간이나 걸려 왔다는 생각에 목이 메었어요.",
+"e1|I was really touched, and I'll never forget it.|정말 감동했고, 절대 잊지 못할 거예요."]],
+['rp-ask2','trip','ask',"You want to book a hotel for your trip. Call the hotel and ask three or four questions to get the information you need.","상황극: 여행을 위해 호텔을 예약하려 합니다. 전화해서 필요한 것을 물어보세요.",[
+"i1|Hi, I'd like to book a room, but I have a few questions first.|안녕하세요, 방을 예약하고 싶은데 먼저 몇 가지 여쭤볼게요.",
+"b1|Do you have a room available for *next Friday*?|다음 주 금요일에 빈방이 있나요?",
+"b1|How much is it per night?|1박에 얼마인가요?",
+"b2|Does that include breakfast, or do I have to pay extra?|조식이 포함인가요, 아니면 추가 요금이 있나요?",
+"h1|Also, how far is the hotel from *the train station*?|그리고 기차역에서 얼마나 먼가요?",
+"h2|What time can I check in? I'll probably arrive a bit early.|체크인은 몇 시인가요? 아마 조금 일찍 도착할 것 같아서요.",
+"h3|If my plans change, would I be able to cancel without paying a fee?|일정이 바뀌면 수수료 없이 취소할 수 있을까요?",
+"e1|Great. I'll book it online today. Thank you!|좋아요. 오늘 온라인으로 예약할게요. 감사합니다!"]],
+['rp-fix2','shop','fix',"There is a problem. You bought something at a store, but when you got home, you found it was damaged. Call the store, explain the problem, and ask for a solution.","상황극: 산 물건에 문제가 있습니다. 가게에 전화해서 설명하고 해결책을 요청하세요.",[
+"i1|Hi, I bought *a jacket* at your store *yesterday*, but there's a problem with it.|안녕하세요, 어제 거기서 재킷을 샀는데 문제가 있어요.",
+"b1|When I got home, I found a hole in the sleeve.|집에 와서 보니 소매에 구멍이 있었어요.",
+"b1|I haven't worn it, and I still have the receipt.|입지 않았고 영수증도 있어요.",
+"b2|I'm sure it was already damaged when I bought it.|살 때 이미 손상돼 있었던 게 확실해요.",
+"h1|Can I exchange it for a new one?|새것으로 교환할 수 있을까요?",
+"h1|If you don't have my size, I'd like to get a refund.|제 사이즈가 없으면 환불받고 싶어요.",
+"h2|I can visit the store tomorrow after five, if that works for you.|괜찮으시면 내일 5시 이후에 갈 수 있어요.",
+"h3|Alternatively, if you could send me a new one, I'd be happy to send this one back.|아니면 새것을 보내 주시면 이건 다시 보내 드릴게요.",
+"e1|Thank you for understanding. I'll wait for your call.|이해해 주셔서 감사해요. 전화 기다릴게요."]],
+['al-movie','movie','cmp',"How are movies today different from movies you watched when you were younger?","요즘 영화와 예전 영화는 어떻게 다른가요?",[
+"i1|Movies have changed a lot since I was young.|제가 어렸을 때 이후로 영화는 많이 변했어요.",
+"b1|In the past, the special effects looked fake.|예전에는 특수 효과가 가짜 같았어요.",
+"b1|Now, they look so real that I can't tell the difference.|지금은 너무 진짜 같아서 구분을 못 하겠어요.",
+"b2|The way we watch movies has changed as well.|영화를 보는 방식도 바뀌었어요.",
+"h2|We used to go to the theater or rent DVDs, whereas now we just open an app.|예전에는 극장에 가거나 DVD를 빌렸는데, 지금은 앱만 켜면 돼요.",
+"h1|It's really convenient, but I watch fewer movies in theaters.|정말 편하지만 극장에서 보는 영화는 줄었어요.",
+"h3|On the flip side, because there is so much to choose from, I often spend more time picking a movie than actually watching one.|반면에 고를 게 너무 많아서, 보는 시간보다 고르는 시간이 더 길 때도 많아요.",
+"e2|All things considered, movies have gotten better, but watching them feels less special.|모든 걸 고려하면 영화는 더 좋아졌지만, 보는 경험은 덜 특별해졌어요."]],
+['al-tech','tech','iss',"What are some problems caused by new technology? What do people in your country say about it?","새로운 기술이 일으키는 문제는 무엇인가요? 사람들은 뭐라고 하나요?",[
+"i1|One big issue these days is that people use their phones too much.|요즘 큰 문제 하나는 사람들이 휴대폰을 너무 많이 쓴다는 거예요.",
+"b1|On the subway, almost everyone is looking at a screen.|지하철에서는 거의 모두가 화면을 보고 있어요.",
+"b2|Many parents are worried, because their children can't focus on one thing for long.|아이들이 한 가지에 오래 집중하지 못해서 많은 부모가 걱정해요.",
+"h1|Another problem is privacy.|또 다른 문제는 개인정보예요.",
+"h2|A few years ago, my personal information was leaked by a shopping site, and I got spam calls for months.|몇 년 전 쇼핑몰에서 제 개인정보가 유출돼서 몇 달 동안 스팸 전화를 받았어요.",
+"h3|Companies should be held responsible for protecting our data, but given how quickly things change, the law is always one step behind.|기업이 정보 보호에 책임을 져야 하지만, 변화가 워낙 빨라서 법은 늘 한발 늦어요.",
+"h1|I think we need clear rules about this.|이에 대한 명확한 규칙이 필요하다고 생각해요.",
+"e2|The bottom line is that technology itself isn't the problem; it's how we use it.|핵심은 기술 자체가 문제가 아니라 우리가 어떻게 쓰느냐예요."]],
+['al-net','net','cmp',"How do different generations use the Internet? Compare younger and older people.","세대별로 인터넷을 어떻게 다르게 사용하나요?",[
+"i1|Young people and older people use the Internet very differently.|젊은 세대와 나이 든 세대는 인터넷을 아주 다르게 써요.",
+"b1|People my age use it for almost everything.|제 또래는 거의 모든 일에 인터넷을 써요.",
+"b2|We watch short videos, order food, and even make friends online.|짧은 영상을 보고, 음식을 시키고, 온라인으로 친구도 사귀어요.",
+"h1|My parents, on the other hand, mostly read the news and send messages.|반면 부모님은 주로 뉴스를 읽고 메시지를 보내세요.",
+"h2|Last year, I taught my mom how to order things online, and it took a whole afternoon.|작년에 엄마께 온라인 주문하는 법을 알려 드렸는데 오후 내내 걸렸어요.",
+"h2|Now she orders more than I do!|지금은 저보다 더 많이 주문하세요!",
+"h3|So I don't think it's really about age; it all comes down to whether someone takes the time to show you.|그래서 나이의 문제가 아니라, 누군가 시간을 내서 알려 주느냐가 중요한 것 같아요.",
+"e1|I think the gap is getting smaller these days.|요즘은 그 차이가 줄어들고 있다고 생각해요."]],
+['al-recy','recy','iss',"What environmental issues are people in your country concerned about these days?","요즘 사람들이 걱정하는 환경 문제는 무엇인가요?",[
+"i1|I think plastic waste is the biggest issue these days.|요즘 가장 큰 문제는 플라스틱 쓰레기라고 생각해요.",
+"b1|People order food online a lot, so there are tons of plastic containers.|배달을 많이 시켜서 플라스틱 용기가 엄청 많아요.",
+"b2|When I order dinner, I sometimes throw away five or six containers.|저녁을 시키면 용기를 대여섯 개씩 버릴 때도 있어요.",
+"h1|To solve this problem, many cafés now encourage people to bring their own cups.|이 문제를 해결하려고 많은 카페가 개인 컵 사용을 권해요.",
+"h2|I started carrying a tumbler last year, and I even get a small discount.|저도 작년부터 텀블러를 들고 다니는데, 할인도 조금 받아요.",
+"h3|Having said that, individual effort can only go so far; unless companies change their packaging, not much will change.|그렇긴 하지만 개인의 노력에는 한계가 있어요. 기업이 포장을 바꾸지 않으면 크게 달라지지 않을 거예요.",
+"e2|At the end of the day, both people and companies have to take responsibility.|결국은 개인과 기업이 함께 책임져야 해요."]]
+];
+// 스크립트 없이 질문만 있는 주제 [주제, 유형, 영어, 한국어]
+const EXTRA = [
+['beach','desc',"Describe a beach you like. What does it look like?","좋아하는 해변을 묘사해 주세요."],['beach','rout',"What do you usually do when you go to the beach?","해변에 가면 보통 무엇을 하나요?"],['beach','exp',"Tell me about a memorable experience you had at the beach.","해변에서 있었던 기억에 남는 일을 말해 주세요."],
+['work','desc',"Describe your school or workplace. What does it look like?","학교나 직장을 묘사해 주세요."],['work','rout',"Tell me about your typical day at school or work.","학교나 직장에서의 하루를 말해 주세요."],['work','exp',"Tell me about a project you worked on. What was challenging about it?","참여했던 프로젝트를 말해 주세요. 무엇이 어려웠나요?"],
+['cook','desc',"What kinds of food do you like to cook?","어떤 음식을 요리하는 걸 좋아하나요?"],['cook','rout',"Tell me step by step how you cook your favorite dish.","좋아하는 요리를 만드는 순서를 말해 주세요."],['cook','exp',"Tell me about a time when something went wrong while you were cooking.","요리하다 실수했던 경험을 말해 주세요."],
+['appt','desc',"What kinds of appointments do people in your country make?","사람들은 어떤 약속이나 예약을 하나요?"],['appt','rout',"How do you usually make an appointment? What do you do?","보통 예약을 어떻게 하나요?"],
+['net','desc',"What do people usually do on the Internet? What is your favorite website?","사람들은 인터넷으로 무엇을 하나요? 좋아하는 사이트는요?"],['net','rout',"How do you use the Internet on a typical day?","평소 하루에 인터넷을 어떻게 쓰나요?"],['net','exp',"Tell me about a memorable video or article you found online.","인터넷에서 본 기억에 남는 영상이나 글을 말해 주세요."],
+['health','desc',"What do people in your country do to stay healthy?","사람들은 건강을 위해 무엇을 하나요?"],['health','rout',"What do you do regularly to stay healthy?","건강을 위해 규칙적으로 하는 일은 무엇인가요?"],['health','exp',"Tell me about a time when you were sick or had a health problem.","아팠던 경험을 말해 주세요."],
+['weather','desc',"Tell me about the weather and the seasons in your country.","당신 나라의 날씨와 계절을 말해 주세요."],['weather','rout',"What do you usually do in your favorite season?","좋아하는 계절에 보통 무엇을 하나요?"],['weather','exp',"Tell me about a time when severe weather caused a problem.","날씨 때문에 곤란했던 경험을 말해 주세요."],
+['fashion','desc',"What kinds of clothes do people in your country usually wear?","사람들은 보통 어떤 옷을 입나요?"],['fashion','rout',"How do you usually shop for clothes?","보통 옷을 어떻게 사나요?"],['fashion','exp',"Tell me about a time you bought clothes you really liked or regretted.","정말 마음에 들었거나 후회한 옷을 산 경험을 말해 주세요."],
+['hotel','desc',"Describe the hotels in your country.","당신 나라의 호텔을 묘사해 주세요."],['hotel','rout',"What do you usually do when you arrive at a hotel?","호텔에 도착하면 보통 무엇을 하나요?"],['hotel','exp',"Tell me about a memorable stay at a hotel.","기억에 남는 호텔 숙박을 말해 주세요."],
+['food','desc',"Describe a restaurant you often go to.","자주 가는 음식점을 묘사해 주세요."],['food','rout',"What do you usually do when you eat out?","외식할 때 보통 무엇을 하나요?"],['food','exp',"Tell me about a memorable meal you had at a restaurant.","음식점에서 먹은 기억에 남는 식사를 말해 주세요."],
+['holiday','desc',"What are the major holidays in your country?","당신 나라의 주요 명절은 무엇인가요?"],['holiday','rout',"What does your family usually do on holidays?","명절에 가족은 보통 무엇을 하나요?"],['holiday','exp',"Tell me about a memorable holiday from your childhood.","어린 시절 기억에 남는 명절을 말해 주세요."],
+['bank','desc',"Describe a bank in your country. What does it look like inside?","은행을 묘사해 주세요. 내부는 어떤가요?"],['bank','exp',"Tell me about a problem you had at a bank or with your bank account.","은행에서 겪은 문제를 말해 주세요."],
+['trans','rout',"How do you usually get to school or work? Tell me step by step.","보통 학교나 직장에 어떻게 가나요?"],['trans','exp',"Tell me about a problem you had while using public transportation.","대중교통을 이용하다 겪은 문제를 말해 주세요."],
+['tech','rout',"What do you usually do with your phone or computer during the day?","하루 동안 휴대폰이나 컴퓨터로 무엇을 하나요?"],['shop','desc',"Describe a store or a shopping mall you like.","좋아하는 가게나 쇼핑몰을 묘사해 주세요."],['stay','desc',"Who do you like to spend your vacation with, and why do you stay at home?","휴가를 누구와 보내고, 왜 집에 있나요?"],
+['free','desc',"What do people in your country do in their free time?","사람들은 여가 시간에 무엇을 하나요?"],['free','rout',"What do you usually do in your free time?","여가 시간에 보통 무엇을 하나요?"],['free','exp',"Tell me about the last time you had some free time. What did you do?","최근 여가 시간에 무엇을 했는지 말해 주세요."]
+];
+const FRAMES = {
+desc:["You asked about ___, right? Well, my favorite is ___.","It's located ___, and it has ___.","I like it because it's ___. On top of that, ___.","For example, ___.","That's why I like it."],
+rout:["I usually ___ (횟수) a week.","First, I ___. Then, I ___.","After that, I ___, because ___.","If I have time, I also ___.","That's pretty much my routine."],
+exp:["I remember one day, ___ (언제).","I was ___ing with ___ (누구와).","All of a sudden, ___ (무슨 일).","I was so ___ (감정), so I ___ (행동).","In the end, ___. Since then, I've always ___."],
+cmp:["___ has changed a lot since I was young.","In the past, people used to ___.","Now, on the other hand, ___.","The biggest difference is ___.","All things considered, I think ___."],
+iss:["One big issue these days is ___.","This is because ___.","For example, ___ (내 경험).","To solve this problem, we need to ___.","The bottom line is that ___."],
+ask:["Hi, I'm calling to ask about ___.","First, what / how much / when ___?","I'm asking because ___.","One more thing. ___?","Thank you so much. Bye!"],
+fix:["Hi, I'm really sorry, but there's a problem.","I can't ___, because ___.","How about ___ instead?","Or, if you prefer, we can ___.","Let me know what works for you."],
+self:["Hi, my name is ___.","I'm a ___ student.","I live in ___.","In my free time, I like ___.","That's about it."]};
+
+// 표현: 분류|영어|뜻|예문  (앞의 ! 는 먼저 외울 핵심)
+const CARDS_RAW = `
+!연결|on top of that|게다가|The room is cheap. On top of that, it's clean.
+!연결|plus|게다가 (가볍게)|It's close, plus the coffee is good.
+!연결|whereas|~인 반면에|I like quiet places, whereas my friend loves clubs.
+!연결|on the other hand|반면에|The bus is cheap. On the other hand, it's slow.
+연결|on the flip side|다른 면으로 보면|It's convenient. On the flip side, it's expensive.
+!연결|having said that|그렇긴 하지만|It's small. Having said that, I love it.
+연결|that being said|그렇긴 하지만|I was tired. That being said, I had fun.
+!연결|as a result|그 결과|I missed the bus. As a result, I was late.
+!연결|that's exactly why|그게 바로 ~한 이유다|It's quiet. That's exactly why I go there.
+!연결|thanks to|~덕분에|Thanks to my friend, I found the place.
+연결|given that|~인 점을 감안하면|Given that it was free, it was great.
+연결|considering that|~인 점을 고려하면|Considering that I was a beginner, I did well.
+연결|it all comes down to|결국 ~에 달려 있다|It all comes down to time.
+!연결|the main reason is that|가장 큰 이유는 ~이다|The main reason is that it's close to my home.
+연결|in other words|다시 말해|I work at night. In other words, I sleep all morning.
+연결|in that respect|그런 점에서|In that respect, my phone is perfect.
+연결|in contrast|대조적으로|In contrast, my hometown is very quiet.
+연결|on second thought|다시 생각해 보니|On second thought, I prefer summer.
+!돌발|all of a sudden|갑자기|All of a sudden, it started to rain.
+!돌발|out of the blue|난데없이|Out of the blue, my old friend called me.
+돌발|unexpectedly|예상치 못하게|The store closed unexpectedly.
+돌발|in a flash|순식간에|The weekend was over in a flash.
+돌발|without warning|아무 예고 없이|The power went out without warning.
+!돌발|one thing led to another|어쩌다 보니 일이 이어져서|One thing led to another, and we became friends.
+돌발|somehow|어쩌다 보니, 어떻게든|Somehow, I finished it on time.
+!돌발|something went wrong with|~에 문제가 생겼다|Something went wrong with my phone.
+!시간|a few years ago|몇 년 전에|A few years ago, I went to Busan.
+!시간|back then|그 당시에는|Back then, I lived with my parents.
+시간|before that|그 전에|Before that, I had never tried it.
+!시간|when I was young|어렸을 때|When I was young, I played soccer every day.
+시간|in the past|예전에는|In the past, people used cash.
+!시간|looking back|돌이켜 보면|Looking back, it was a great day.
+시간|now that I think about it|지금 생각해 보니|Now that I think about it, I was lucky.
+시간|come to think of it|생각해 보니|Come to think of it, I met him there.
+시간|now that I've tried it|직접 해 보니|Now that I've tried it, I love it.
+시간|having tried it|해 보고 나니|Having tried it, I can say it's worth it.
+!감정|I was over the moon.|날아갈 듯이 기뻤다|I passed the test, and I was over the moon.
+!감정|made my day|덕분에 하루가 행복했다|Her message made my day.
+!감정|I was blown away.|완전히 감탄했다|I was blown away by the view.
+감정|it really hit me|확 와닿았다, 실감 났다|It really hit me that I was alone.
+감정|I got a lump in my throat.|울컥해서 목이 메었다|I got a lump in my throat when we said goodbye.
+감정|I was stunned.|깜짝 놀라 멍했다|I was stunned when I saw the price.
+!감정|it caught me off guard|허를 찔려 당황했다|His question caught me off guard.
+감정|I couldn't believe my eyes.|내 눈을 믿을 수 없었다|I couldn't believe my eyes when I saw the score.
+!감정|my heart was pounding|심장이 쿵쾅거렸다|My heart was pounding before the interview.
+감정|I was sweating.|땀이 났다|I was sweating because I was so nervous.
+!감정|I was bummed out.|실망했다, 기분이 처졌다|I was bummed out because it was canceled.
+!감정|it was kind of awkward|좀 어색했다|It was kind of awkward at first.
+!감정|it was such a pain|정말 번거로웠다|Moving was such a pain.
+감정|it made my blood boil|정말 화가 났다|The way he spoke made my blood boil.
+감정|I couldn't stand it.|참을 수 없었다|The noise was so loud that I couldn't stand it.
+감정|I was fed up with it.|진절머리가 났다|After three hours, I was fed up with it.
+!형용사|refreshing|상쾌한|The cold water was refreshing.
+!형용사|rewarding|보람찬|It was hard but rewarding.
+!형용사|memorable|기억에 남는|It was a memorable trip.
+형용사|meaningful|의미 있는|We had a meaningful conversation.
+형용사|eye-opening|새로운 걸 깨닫게 하는|The trip was an eye-opening experience.
+형용사|heartwarming|마음이 따뜻해지는|It was a heartwarming story.
+형용사|overwhelming|압도적인, 벅찬|The amount of work was overwhelming.
+!형용사|stressful|스트레스 받는|Exam week is really stressful.
+!형용사|frustrating / frustrated|답답하게 하는 / (내가) 답답한|It was frustrating, so I felt frustrated.
+형용사|nerve-wracking|조마조마한|The presentation was nerve-wracking.
+형용사|delighted|아주 기쁜|I was delighted to see them.
+형용사|fascinated|매료된|I was fascinated by the design.
+형용사|intrigued|흥미가 생긴|I was intrigued by the title.
+!형용사|relieved|안도한|I was relieved when I found my wallet.
+형용사|terrified|겁에 질린|I was terrified of the dog.
+형용사|furious|격분한|My boss was furious.
+형용사|irritated|짜증 난|I was irritated by the noise.
+형용사|ashamed|(잘못해서) 부끄러운|I was ashamed of my mistake.
+형용사|taken aback|깜짝 놀라 당황한|I was taken aback by his answer.
+형용사|obnoxious|아주 불쾌한 (사람·행동)|The man next to me was obnoxious.
+!강도|absolutely|정말, 완전히|The view was absolutely beautiful.
+!강도|incredibly|믿을 수 없을 만큼|The food was incredibly good.
+!강도|extremely|극도로|It was extremely cold.
+강도|totally|완전히|I totally forgot about it.
+강도|completely|완전히|It was completely different.
+강도|genuinely|진심으로|I was genuinely happy for him.
+강도|significantly|상당히|Prices have gone up significantly.
+강도|considerably|꽤 많이|It's considerably cheaper online.
+강도|substantially|상당히 (격식)|My English has improved substantially.
+강도|profoundly|깊이 (격식)|The book profoundly changed me.
+강도|remarkably|두드러지게|The room was remarkably clean.
+강도|dramatically|급격하게|The city has changed dramatically.
+강도|exceedingly|대단히 (격식, 말할 땐 드묾)|He was exceedingly polite.
+!강도|literally|말 그대로|I literally ran to the station.
+!강도|definitely|분명히, 꼭|I'll definitely go back.
+!강도|surprisingly|놀랍게도|Surprisingly, it was free.
+강도|noticeably|눈에 띄게|It was noticeably quieter.
+강도|accurately|정확하게|It tells the time accurately.
+!강도|relatively|비교적|It's relatively quiet.
+강도|comparatively|비교적|The rent is comparatively low.
+!강도|fairly|꽤|It's fairly big.
+!강도|slightly|약간|It's slightly more expensive.
+강도|somewhat|다소|I was somewhat disappointed.
+강도|frequently|자주|I frequently go there.
+!강도|usually|보통|I usually wake up at seven.
+생각|I'm aware of|~을 알고 있다|I'm aware of the problem.
+생각|I'm quite familiar with|~을 꽤 잘 안다|I'm quite familiar with this area.
+!생각|as you may know|아시다시피|As you may know, Seoul is very crowded.
+생각|it's a well-known fact that|~은 잘 알려진 사실이다|It's a well-known fact that Koreans love coffee.
+생각|I don't need to tell you that|말할 필요도 없이|I don't need to tell you that it was expensive.
+!생각|I've come to realize that|~을 깨닫게 됐다|I've come to realize that health comes first.
+!생각|I recently found out that|최근에 ~을 알게 됐다|I recently found out that it closed.
+!생각|as far as I know|내가 아는 한|As far as I know, it's free.
+생각|based on what I know|내가 아는 바로는|Based on what I know, it's safe.
+생각|technically speaking|엄밀히 말하면|Technically speaking, it's not a restaurant.
+!생각|believe it or not|믿기 어렵겠지만|Believe it or not, I had never seen snow.
+생각|on the face of it|겉으로 보기에는|On the face of it, it looked easy.
+!생각|to tell you the truth|사실은, 솔직히|To tell you the truth, I was scared.
+생각|if I'm being honest with you|솔직히 말하면|If I'm being honest with you, I didn't like it.
+!마무리|that's about it|대충 이 정도다|So yeah, that's about it.
+!마무리|that's why I like it|그래서 좋아한다|It's cozy, and that's why I like it.
+!마무리|that's all I can think of right now|지금 생각나는 건 이게 다다|That's all I can think of right now.
+마무리|that's all I can say about|~에 대해 할 말은 이 정도다|That's all I can say about my hometown.
+!마무리|what I'm trying to say is that|내가 하려는 말은 ~이다|What I'm trying to say is that it was worth it.
+마무리|what I wanted to say is that|하고 싶었던 말은 ~이다|What I wanted to say is that I learned a lot.
+!마무리|overall|전반적으로|Overall, it was a great experience.
+마무리|to sum up|요약하자면|To sum up, it's cheap and convenient.
+마무리|ultimately|궁극적으로|Ultimately, it was my choice.
+마무리|all things considered|모든 걸 고려하면|All things considered, I'm happy with it.
+!마무리|the bottom line is|핵심은 ~이다|The bottom line is that we need more time.
+!마무리|at the end of the day|결국|At the end of the day, family comes first.
+마무리|no matter what|무슨 일이 있어도|I'll finish it, no matter what.
+마무리|it's clear that|~은 분명하다|It's clear that people want change.
+!양|tons of|엄청 많은|There were tons of people.
+!양|a bunch of|여러, 한 무리의|I bought a bunch of snacks.
+양|a myriad of|무수히 많은 (격식)|There are a myriad of options.
+!유용|figure out|알아내다, 해결하다|I finally figured out how to use it.
+!유용|get to know|알아 가다, 친해지다|As I got to know him, I liked him more.
+!유용|get to|~할 기회가 생기다|I got to meet the singer.
+유용|you can't go wrong with|~을 고르면 실패가 없다|You can't go wrong with pizza.
+유용|we have a lot in common|공통점이 많다|We get along because we have a lot in common.
+유용|come to mind|(생각이) 떠오르다|One place comes to mind.
+유용|get involved in|~에 참여하다, 관여하다|I got involved in a school project.
+!유용|a decent size|적당한, 괜찮은 크기|It's a decent size for me.
+!필러|Let me see...|어디 보자|Let me see... I think it was last May.
+!필러|To be honest with you,|솔직히 말하면|To be honest with you, I don't cook much.
+!필러|How can I explain this?|이걸 어떻게 설명하지?|It's like, how can I explain this? It's a kind of soup.
+필러|What am I trying to say?|내가 무슨 말을 하려 했지?|What am I trying to say? Oh, right.
+필러|What I mean is...|내 말은|What I mean is, I had no choice.
+필러|Thinking about it now...|지금 생각해 보면|Thinking about it now, it was funny.
+`;
+// 과거시제: 현재문|과거문|메모
+const DR_PAST = `I go to the park with my friend.|I went to the park with my friend.|go → went
+I see a big dog.|I saw a big dog.|see → saw
+We eat dinner together.|We ate dinner together.|eat → ate
+It is really cold, so I can't sleep.|It was really cold, so I couldn't sleep.|is → was, can't → couldn't
+I buy new shoes, but they are too small.|I bought new shoes, but they were too small.|buy → bought, are → were
+My friend tells me the truth.|My friend told me the truth.|tell → told
+I feel tired, so I take a taxi.|I felt tired, so I took a taxi.|feel → felt, take → took
+He comes to my place and brings some food.|He came to my place and brought some food.|come → came, bring → brought
+I don't know the rules.|I didn't know the rules.|don't → didn't (뒤 동사는 원형)
+She doesn't answer the phone.|She didn't answer the phone.|doesn't → didn't
+There are many people at the concert.|There were many people at the concert.|are → were
+I have to finish my report.|I had to finish my report.|have to → had to
+The screen goes black, and I lose my file.|The screen went black, and I lost my file.|go → went, lose → lost
+I think it is a mistake.|I thought it was a mistake.|think → thought, is → was
+We meet at the station and leave early.|We met at the station and left early.|meet → met, leave → left
+I am running when it starts to rain.|I was running when it started to rain.|배경은 was -ing, 사건은 과거형
+I find my wallet, and I am so relieved.|I found my wallet, and I was so relieved.|find → found
+He says he is sorry.|He said he was sorry.|say → said, is → was
+I get up late and miss the bus.|I got up late and missed the bus.|get → got, miss → missed
+She gives me a gift, and it makes my day.|She gave me a gift, and it made my day.|give → gave, make → made
+I sit by the window and read a book.|I sat by the window and read a book.|sit → sat, read는 철자 그대로 [레드]로 발음
+I forget my umbrella, so I get wet.|I forgot my umbrella, so I got wet.|forget → forgot
+We wait for an hour, but nobody comes.|We waited for an hour, but nobody came.|wait → waited
+I speak to the manager, and he understands.|I spoke to the manager, and he understood.|speak → spoke, understand → understood`;
+// 연결: 문장1|문장2|연결어|답
+const DR_LINK = `My room is small.|I love it.|even though|Even though my room is small, I love it.
+I was hungry.|I ordered a pizza.|so|I was hungry, so I ordered a pizza.
+I was running.|A dog came up to me.|when|I was running when a dog came up to me.
+The food was great.|The view was amazing.|on top of that|The food was great. On top of that, the view was amazing.
+I like quiet places.|My friend loves noisy places.|whereas|I like quiet places, whereas my friend loves noisy places.
+I missed the train.|I was late for the meeting.|as a result|I missed the train. As a result, I was late for the meeting.
+I like this café.|It has big windows.|because|I like this café because it has big windows.
+I finished my homework.|I went for a walk.|after|After I finished my homework, I went for a walk.
+I called my friend.|He helped me move.|who|I called my friend, who helped me move.
+I bought a jacket.|It was too big.|which|I bought a jacket, which was too big.
+It started to rain.|We stayed until the end.|although|Although it started to rain, we stayed until the end.
+I was so tired.|I fell asleep on the subway.|so ~ that|I was so tired that I fell asleep on the subway.
+I feel stressed.|I go for a run.|whenever|Whenever I feel stressed, I go for a run.
+It's quiet.|I go there to study.|that's exactly why|It's quiet. That's exactly why I go there to study.
+I was cleaning my room.|I found an old photo.|while|While I was cleaning my room, I found an old photo.
+The hotel was expensive.|It was worth it.|having said that|The hotel was expensive. Having said that, it was worth it.
+I'll check the weather.|I can bring the right clothes.|so that|I'll check the weather so that I can bring the right clothes.
+You don't follow the rules.|You have to pay a fine.|if|If you don't follow the rules, you have to pay a fine.`;
+// 살 붙이기: 뼈대|힌트들|모범
+const DR_GROW = `I went to a café.|언제? / 누구와? / 왜? / 기분은?|Last Saturday, I went to a new café with my friend, because we both had a report to finish. It was so cozy that we stayed for four hours, and I was really happy with it.
+I watched a movie.|언제? / 무슨 영화? / 어떤 장면? / 기분은?|A few weeks ago, I watched a sci-fi movie with my friend. When the last battle started, my heart was pounding, and I was completely blown away.
+I lost my phone.|어디서? / 어떻게 알았나? / 무엇을 했나? / 결과는?|One day, I lost my phone on the subway. When I got home, I realized it was gone, so I called the lost and found right away. Luckily, someone had returned it, and I was so relieved.
+I like my room.|크기는? / 무엇이 있나? / 가장 좋은 점은? / 그래서?|I like my room because it's a decent size for me. It has a cozy bed and a big desk by the window. On top of that, it's really quiet, and that's why I can focus well there.
+It rained.|무엇을 하고 있었나? / 우산은? / 어떻게 했나? / 돌이켜 보면?|I was running in the park when it suddenly started to rain. I didn't have an umbrella, so I ran to a small café and waited there. Looking back, it was kind of fun.
+I met an old friend.|어디서? / 얼마 만에? / 무엇을 했나? / 기분은?|Out of the blue, I ran into an old friend at the station. We hadn't seen each other for five years, so we went for coffee and talked for hours. It really made my day.
+I go shopping online.|얼마나 자주? / 무엇을? / 왜? / 단점은?|I go shopping online about once a week, and I usually buy daily items. It's fast and cheap, so it saves me a lot of time. Having said that, I still buy clothes at a store, because I want to try them on.
+I had a problem at a restaurant.|무엇이 잘못됐나? / 뭐라고 했나? / 직원은? / 결과는?|Last month, I ordered pasta at a restaurant, but they brought me the wrong dish. I explained the situation politely, and the waiter apologized. In the end, they gave us a free dessert, so I wasn't upset at all.`;
+/* 만능패턴: 묶음|틀(~ 자리)|뜻|바꿔 넣기(한국어=영어; ...)  예문은 모두 새로 씀 */
+const PAT_RAW = `소개|I really enjoy ~ in my free time.|저는 시간이 나면 ~하는 걸 정말 좋아해요.|SF 영화 보기=watching sci-fi movies;공원에서 달리기=running in the park;발라드 듣기=listening to ballads
+소개|One of my favorite activities is ~.|제가 좋아하는 활동 중 하나는 ~예요.|친구와 카페 가기=going to cafés with my friend;호수 주변 걷기=walking around the lake;집에서 쉬기=relaxing at home
+루틴|I usually ~ when I have free time.|시간이 있으면 보통 ~해요.|옛날 예능 보기=watch old TV shows;30분 달리기=run for thirty minutes;방 청소하기=clean my room
+루틴|I often ~ on weekends.|주말에는 자주 ~해요.|늦잠 자기=sleep in;극장 가기=go to the movies;친구 만나기=meet my friends
+루틴|Sometimes I ~ with my friends.|가끔 친구들과 ~해요.|저녁 먹기=have dinner;보드게임 하기=play board games;여행 가기=go on a trip
+루틴|Most of the time, I ~ alone.|대부분은 혼자 ~해요.|공부하기=study;달리기=run;음악 듣기=listen to music
+이유|I especially like ~, because it helps me relax.|저는 특히 ~을 좋아해요. 마음이 편해지거든요.|조용한 음악=quiet music;밤에 걷기=walking at night;창가 자리=sitting by the window
+이유|It's a great way to ~.|~하기에 정말 좋은 방법이에요.|스트레스 풀기=relieve stress;돈 아끼기=save money;머리 식히기=clear my head
+이유|It makes me feel ~.|그러면 ~한 기분이 들어요.|상쾌한=refreshed;편안한=relaxed;기운 나는=energetic
+장소|There is a great place near my home where I ~.|집 근처에 제가 ~하는 좋은 곳이 있어요.|공부하는=study;달리는=go running;친구를 만나는=meet my friends
+장소|~ is not far from where I live.|~은 제가 사는 곳에서 멀지 않아요.|공원=The park;제가 좋아하는 카페=My favorite café;그 극장=The movie theater
+경험|I remember one memorable experience when I ~.|~했을 때 기억에 남는 일이 하나 있어요.|부산을 여행했을=traveled to Busan;콘서트에 갔을=went to a concert;카페에서 공부했을=studied at a café
+경험|Something unexpected happened when I ~.|~했을 때 예상 못 한 일이 있었어요.|공원에서 달리고 있었을=was running in the park;제주도에 갔을=went to Jeju Island;신발을 주문했을=ordered new shoes
+경험|One of my most memorable moments was when I ~.|가장 기억에 남는 순간 중 하나는 ~했을 때예요.|아바타를 봤을=watched Avatar;옛 친구를 만났을=met an old friend;처음 비행기를 탔을=took a plane for the first time
+문제|I once had a problem when I ~.|~했을 때 문제가 생긴 적이 있어요.|온라인으로 쇼핑했을=shopped online;호텔에 묵었을=stayed at a hotel;보고서를 쓰고 있었을=was writing a report
+문제|At first, I didn't know how to handle ~.|처음에는 ~을 어떻게 해야 할지 몰랐어요.|그 상황=the situation;고장 난 노트북=the broken laptop;예약 문제=the reservation problem
+문제|But eventually, I found a solution to ~.|그런데 결국 ~의 해결책을 찾았어요.|그 문제=the problem;사이즈 문제=the size issue;난방 문제=the heating problem
+문제|In the end, everything worked out, and I ~.|결국 다 잘 풀렸고, 저는 ~했어요.|정말 안심했=was so relieved;보고서를 냈=submitted my report;환불을 받았=got a refund
+문제|Because of that experience, I learned ~.|그 경험 덕분에 ~을 배웠어요.|파일을 백업하는 법=how to back up my files;항상 확인해야 한다는 것=to always double-check;인내의 중요성=the importance of patience
+변화|Compared to the past, people ~ much more these days.|예전에 비해 요즘 사람들은 훨씬 더 많이 ~해요.|온라인으로 쇼핑=shop online;카페에 가=go to cafés;집에서 영화를 봐=watch movies at home
+변화|Compared to the past, ~ have changed a lot.|예전에 비해 ~은 많이 변했어요.|휴대폰=phones;영화=movies;은행=banks
+변화|These days, more people enjoy ~.|요즘 더 많은 사람이 ~을 즐겨요.|혼자 여행하기=traveling alone;달리기=running;집에서 요리하기=cooking at home
+변화|I don't ~ as often as before.|예전만큼 자주 ~하지는 않아요.|극장에 가=go to the movies;은행에 가=go to the bank;현금을 써=use cash
+변화|But I still enjoy ~ whenever I have the chance.|그래도 기회가 되면 여전히 ~을 즐겨요.|극장에 가기=going to the theater;캠퍼스 걷기=walking around campus;라이브 음악 듣기=listening to live music
+의견|These days, people talk a lot about ~.|요즘 사람들은 ~ 이야기를 많이 해요.|인공지능=AI;건강한 음식=healthy food;플라스틱 쓰레기=plastic waste
+의견|I think ~ is very important in our lives.|~은 우리 삶에서 아주 중요하다고 생각해요.|건강=health;대중교통=public transportation;재활용=recycling
+의견|Many people use ~ in their daily lives.|많은 사람이 일상에서 ~을 써요.|배달 앱=delivery apps;스마트폰=smartphones;지하철=the subway
+의견|One advantage of ~ is convenience.|~의 장점 하나는 편리함이에요.|모바일 뱅킹=mobile banking;온라인 쇼핑=online shopping;지하철=the subway
+의견|However, ~ also has some disadvantages.|하지만 ~에는 단점도 있어요.|기술=technology;온라인 쇼핑=online shopping;혼자 살기=living alone
+의견|One good example of this is ~.|이것의 좋은 예는 ~이에요.|음식 배달=food delivery;지도 앱=map apps;텀블러 쓰기=using a tumbler
+의견|Another example is ~.|또 다른 예는 ~이에요.|모바일 결제=mobile payment;온라인 수업=online classes;음식물 쓰레기 분리=separating food waste
+의견|Thanks to ~, our lives have become more convenient.|~ 덕분에 우리 삶이 더 편리해졌어요.|스마트폰=smartphones;인터넷=the Internet;배달 앱=delivery apps
+의견|However, some people worry about ~.|하지만 어떤 사람들은 ~을 걱정해요.|개인정보=privacy;환경=the environment;휴대폰을 너무 많이 쓰는 것=using their phones too much
+전망|In the future, I think ~ will become more common.|앞으로 ~이 더 흔해질 것 같아요.|전기차=electric cars;재택근무=working from home;로봇=robots
+전망|More people will probably use ~ in the future.|앞으로 더 많은 사람이 ~을 쓸 거예요.|인공지능 도구=AI tools;공유 자전거=shared bikes;개인 컵=their own cups
+마무리|That's why I enjoy ~ so much.|그래서 저는 ~을 정말 좋아해요.|SF 영화=sci-fi movies;그 카페에 가기=going to that café;아침에 달리기=running in the morning
+마무리|That's why ~ has become an important part of my life.|그래서 ~은 제 삶의 중요한 부분이 됐어요.|음악=music;달리기=running;커피=coffee
+마무리|Overall, I really enjoy ~.|전반적으로 저는 ~을 정말 좋아해요.|여기 사는 것=living here;국내 여행=traveling in Korea;제 시간을 갖는 것=having time for myself
+마무리|For me, ~ is a great way to relax.|저에게 ~은 정말 좋은 휴식이에요.|산책=taking a walk;집에서 영화 보기=watching movies at home;음악 듣기=listening to music
+문의|Hi, I'm calling because I have a question about ~.|안녕하세요, ~에 대해 여쭤볼 게 있어서 전화했어요.|제 예약=my reservation;영업시간=your opening hours;새 휴대폰=the new phone
+문의|Could you give me some information about ~?|~에 대해 알려 주실 수 있나요?|방=the room;가격=the prices;주차=parking
+문의|What time does ~ start?|~은 몇 시에 시작하나요?|영화=the movie;조식=breakfast;투어=the tour
+문의|How much does ~ cost?|~은 얼마인가요?|하룻밤=one night;수리=the repair;표 한 장=one ticket
+문의|I was wondering if ~ is available.|~이 가능한지 궁금해요.|창가 자리=a window seat;학생 할인=a student discount;토요일 투어=the Saturday tour
+문의|What would you recommend for ~?|~에게는 무엇을 추천하시나요?|처음 온 사람=first-time visitors;학생=students;초보자=beginners
+예약|I'd like to make a reservation for ~.|~ 예약을 하고 싶어요.|두 명=two people;이번 금요일=this Friday;저녁 식사=dinner
+예약|I'd like to change my reservation for ~.|~ 예약을 바꾸고 싶어요.|내일=tomorrow;호텔=the hotel;저녁 식사=dinner
+예약|I'm sorry, but I need to cancel my reservation for ~.|죄송하지만 ~ 예약을 취소해야 해요.|오늘 밤=tonight;이번 주말=this weekend;진료=my checkup
+예약|Is it possible to change ~?|~을 바꿀 수 있을까요?|날짜=the date;시간=the time;사이즈=the size
+해결|I have a problem with ~.|~에 문제가 있어요.|제 주문=my order;어제 산 재킷=the jacket I bought yesterday;제 방=my room
+해결|Something went wrong with ~.|~에 문제가 생겼어요.|네 노트북=your laptop;결제=the payment;제 예약=my booking
+해결|I'm not sure what to do about ~.|~을 어떻게 해야 할지 모르겠어요.|환불=the refund;이 상황=this situation;망가진 화면=the broken screen
+해결|Could you help me with ~?|~을 도와주실 수 있나요?|교환=an exchange;제 예약=my reservation;이 문제=this problem
+해결|I really appreciate your help with ~.|~을 도와주셔서 정말 감사해요.|이 일=this;제 주문=my order;환불=the refund`;
+// 질문 유형별로 순서대로 이어 쓰는 묶음 (패턴 틀의 앞부분으로 찾음)
+const CHAIN = {
+desc:['One of my favorite','There is a great place','I especially like','It makes me feel','That\'s why I enjoy'],
+rout:['I usually ~ when','Most of the time','Sometimes I','It\'s a great way','That\'s why ~ has'],
+exp:['I remember one memorable','Something unexpected','At first, I didn\'t','But eventually','In the end, everything','Because of that'],
+cmp:['Compared to the past, ~','Compared to the past, people','Thanks to','I don\'t ~ as often','But I still enjoy'],
+iss:['These days, people talk','One good example','However, some people worry','In the future'],
+ask:['Hi, I\'m calling','Could you give me','How much does','I was wondering','What would you'],
+fix:['I have a problem','I\'m not sure what','Is it possible','Could you help','I really appreciate']};
+/* ===== 저장 ===== */
+const KEY='opic-ih-v1', LV=['NL','NM','NH','IL','IM1','IM2','IM3','IH','AL'];
+const BASE={lv:2,goal:7,exam:'',view:0,rate:.9,mode:'auto',cards:{},done:{},edit:{},hist:[],log:{},dr:{},cs:[],cc:[],survey:['home','movie','music','cafe','park','trip','stay'],diff:4,
+ scores:{'발음':54,'유창성':51,'문법':26,'어휘':26,'담화 구성력':13,'과업 적합성':33,'내용 구성':26},gkey:'',gmodel:'gemini-flash-latest'};
+let S={...BASE}, canSave=true;
+const good=o=>{const r={...structuredClone(BASE)};if(o&&typeof o=='object')for(const k in BASE)if(k in o&&typeof o[k]==typeof BASE[k]&&Array.isArray(o[k])==Array.isArray(BASE[k]))r[k]=o[k];return r};
+try{S=good(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=good()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(canSave){canSave=false;toast('이 화면에서는 기록이 저장되지 않아요. 크롬에서 열어 주세요.')}}};
+/* ===== 도구 ===== */
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const pick=a=>a[Math.floor(Math.random()*a.length)], shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let tt;const toast=m=>{$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)};
+const bump=(k,n=1)=>{const l=S.log[day()]??={c:0,l:0,d:0,s:0};l[k]+=n;save()};
+const go=h=>{if(location.hash.slice(1)==h)render();else location.hash=h};
+const I={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM9 9h6M9 13h6"/>',card:'<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 012 2v10"/>',drill:'<path d="M4 18l5-6 4 3 7-9M15 6h5v5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M8 5l11 7-11 7z"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const mk=s=>esc(s).replace(/\*([^*]+)\*/g,'<mark>$1</mark>'), plain=s=>s.replace(/\*/g,'');
+/* ===== 자료 정리 ===== */
+const stage=()=>S.lv<4?1:S.lv<6?2:S.lv<8?3:4;
+const vlv=()=>S.view||[0,1,2,2,3][stage()];
+const toQ=(a,own)=>({id:a[0],tp:a[1],ty:a[2],q:a[3],k:a[4],ln:a[5]?.map(l=>{const [m,en,ko]=l.split('|');return{s:m[0],l:+m[1],en,ko}}),own});
+const QS=()=>[...SCRIPTS.map(a=>toQ(a)),...S.cs.map(a=>toQ(a,1)),...EXTRA.map((e,i)=>toQ(['x'+i,...e]))];
+const getQ=id=>QS().find(q=>q.id==id);
+const lines=q=>S.edit[q.id]?S.edit[q.id].map(x=>({l:1,...x})):(q.ln||[]).filter(x=>x.l<=(q.own?3:vlv()));
+const CARDS=()=>[...CARDS_RAW.trim().split('\n').map(r=>{const m=r[0]=='!',[c,en,ko,ex]=(m?r.slice(1):r).split('|');return{c,en,ko,ex,m}}),...S.cc.map(r=>({c:'내 자료',en:r[0],ko:r[1],ex:r[2]||'',m:1}))];
+const PATH=['self','home-d','home-r','home-e','movie-d','movie-r','movie-e','cafe-d','cafe-r','cafe-e','music-d','music-r','music-e','park-d','park-r','park-e','rp-ask','rp-fix','rp-exp','recy-d','recy-r','recy-e','trip-d','trip-r','trip-e','tech-d','tech-e','stay-r','stay-e','shop-r','shop-e','rp-ask2','rp-fix2','trans-d','bank-r','movie-a','tv-d','home-c','al-movie','al-tech','al-net','al-recy'];
+const steps=id=>(S.done[id]||[]).length, tpn=t=>TOPICS[t]?.[0]||t;
+/* ===== 음성 ===== */
+let voices=[];const loadV=()=>{voices=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[]};loadV();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=loadV;
+let sayId=0;
+const hush=()=>{sayId++;window.speechSynthesis?.cancel()};
+const say=(t,end,rate)=>{hush();const id=sayId;if(!window.speechSynthesis){toast('이 브라우저는 읽어 주기를 지원하지 않아요.');end?.();return}
+ const u=new SpeechSynthesisUtterance(plain(t));u.lang='en-US';u.rate=rate||S.rate;const v=voices.find(v=>/en.US/i.test(v.lang)&&/natural|google|samantha/i.test(v.name))||voices.find(v=>/en.US/i.test(v.lang))||voices[0];if(v)u.voice=v;
+ u.onend=()=>{if(id==sayId)end?.()};u.onerror=e=>{if(id==sayId){if(e.error!='canceled'&&e.error!='interrupted')toast('영어 음성을 재생하지 못했어요. 휴대폰 설정에서 영어 TTS를 확인하세요.');end?.()}};window._u=u;speechSynthesis.speak(u)};
+const AND=/Android/i.test(navigator.userAgent), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const canRec=()=>!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+const Mic={on:false,
+ async start(onText){ if(this.on)await this.stop(); hush();
+  const mode=S.mode=='auto'?(AND&&SR?'stt':'both'):S.mode; this.on=true;this.t0=Date.now();this.fin='';this.int='';this.chunks=[];this.mr=this.st=this.sr=null;this.kind='';const my=this.my={};
+  if(mode!='stt'&&canRec()){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(this.my!==my||!this.on){st.getTracks().forEach(t=>t.stop());return''}this.st=st;this.mr=new MediaRecorder(st);this.mr.ondataavailable=e=>e.data.size&&this.chunks.push(e.data);this.mr.start(1000);this.kind='rec'}catch(e){toast('녹음을 시작하지 못했어요. 마이크 권한을 확인하세요.')}}
+  if(mode!='rec'&&SR){try{const r=this.sr=new SR();r.lang='en-US';r.continuous=!AND;r.interimResults=true;
+    r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){if(!(AND&&x[0].confidence===0))this.fin+=(this.fin?' ':'')+x[0].transcript.trim()}else it+=x[0].transcript}this.int=it;onText?.((this.fin+' '+it).trim())};
+    r.onerror=e=>{if(/not-allowed|service/.test(e.error)){this.sr=null;toast('음성 인식 권한이 없어요. 아래 칸에 키보드 마이크로 말해도 됩니다.')}else if(e.error=='network')toast('음성 인식에는 인터넷이 필요해요.')};
+    r.onend=()=>{if(this.int){this.fin=(this.fin+' '+this.int).trim();this.int=''}if(this.on&&this.sr===r)setTimeout(()=>{if(this.on&&this.sr===r)try{r.start()}catch(e){}},250)};
+    r.start();this.kind+='stt'}catch(e){this.sr=null}}
+  this.t0=Date.now();return this.kind},
+ async stop(){ if(!this.on)return{sec:0,text:''};this.on=false;const sec=Math.round((Date.now()-this.t0)/1000);let blob;const r=this.sr;
+  if(r){await new Promise(ok=>{const o=r.onend;r.onend=()=>{o?.();ok()};try{r.stop()}catch(e){ok()}setTimeout(ok,1200)})}
+  if(this.mr){await new Promise(ok=>{this.mr.onstop=ok;try{this.mr.stop()}catch(e){ok()}setTimeout(ok,1500)});this.st.getTracks().forEach(t=>t.stop());if(this.chunks.length)blob=new Blob(this.chunks,{type:this.mr.mimeType})}
+  this.sr=null;return{sec,text:(this.fin+' '+this.int).trim(),blob}}};
+const norm=s=>plain(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+function match(target,said){const a=norm(target),b=norm(said),m=a.length,n=b.length,d=Array.from({length:m+1},()=>Array(n+1).fill(0));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]==b[j]?1+d[i+1][j+1]:Math.max(d[i+1][j],d[i][j+1]);
+ const miss=[];let i=0,j=0;while(i<m){if(j<n&&a[i]==b[j]){i++;j++}else if(j<n&&d[i][j+1]>=d[i+1][j])j++;else miss.push(a[i++])}
+ return{p:m?Math.round(d[0][0]/m*100):0,miss}}
+/* ===== 답변 분석 (규칙 기반, 인터넷 불필요) ===== */
+const CON=['on top of that','having said that','that being said','as a result',"that's why","that's exactly why",'on the other hand','on the flip side','after that','so that','even though','because','although','whereas','however','but','so','and then','then','when','while','since','if','which','who','plus','also','first','finally','for example','for instance','until','unless','or','too','then','in the past','before','after','whenever'];
+const PAST=new Set('was were went saw ate bought told felt took came brought had lost thought met left found said got gave made sat forgot spoke understood knew ran did became began broke caught chose drank drove fell flew heard held kept paid rode sang sent slept spent stood taught threw woke wore won wrote built could would decided'.split(' '));
+const PRES=new Set("go goes is are am do does don't doesn't have has eat eats see sees buy buys take takes come comes feel feels want wants need needs say says tell tells get gets make makes meet meets find finds start starts isn't aren't can't".split(' '));
+const EMO=/\b(happy|excited|relieved|nervous|scared|surprised|shocked|stunned|embarrassed|ashamed|frustrat\w+|disappointed|bummed|over the moon|blown away|made my day|touched|awkward|memorable|refreshing|rewarding|stressful|tired|sad|angry|furious|worried|fun|pounding|pain|grateful|proud|delighted|terrified|heartwarming|meaningful)\b/gi;
+const ERR=[[/\b(didn't|did not|couldn't|could not) (went|saw|ate|bought|told|felt|took|came|had|lost|thought|met|left|found|said|got|gave|made|knew|was|were)\b/i,"didn't / couldn't 뒤에는 동사 원형을 써요. (didn't went → didn't go)"],[/\b(people|friends|they|we|you) (is|was|has|goes|does|likes)\b/i,'people, they, we 뒤에는 are / were / have / go를 써요.'],[/\b(he|she) (go|have|do|like|want|say|don't|come|make|need)\b/i,'he / she 뒤 현재형에는 -s를 붙여요. (she go → she goes)'],[/\b(i|he|she|it) (were)\b(?! to)/i,'I / he / she / it 뒤에는 was를 써요.'],[/\bi am (agree|go|like|want|live|think)\b/i,'I am agree → I agree. 일반동사 앞에는 am을 쓰지 않아요.'],[/\bmore (better|easier|bigger|cheaper|faster|smaller)\b/i,'more better → better / much better'],[/\bdiscuss about\b/i,'discuss about → discuss'],[/\blisten(ing|ed|s)? (music|songs?)\b/i,'listen music → listen to music'],[/\b(go|went) to (home|shopping|there)\b/i,'go to home / shopping / there → go home / go shopping / go there'],[/\bvery (like|enjoy|love)\b/i,'I very like → I really like'],[/\bthere (is|was) (many|lots of|a lot of|some) \w+s\b/i,'복수 명사에는 there are / were를 써요.'],[/\bin (yesterday|last (week|month|year|weekend))\b/i,'in last week → last week'],[/\b(many|some|several|two|three) (person|thing|friend|place|movie|day)\b/i,'many, some, 숫자 뒤에는 복수형(-s)을 써요.'],[/\bto (went|saw|ate|bought|took|met|made|got)\b/i,'to 뒤에는 동사 원형을 써요. (to bought → to buy)'],[/\b(was|were|is|am|are) (go|went|eat|meet|watch|play|study)\b/i,'be동사 뒤에는 -ing를 써요. (I was watch → I was watching)']];
+const GOAL=[,{w:40,c:3},{w:70,c:4},{w:95,c:6},{w:125,c:7}];
+function analyze(text,sec,ty){const low=text.toLowerCase().replace(/[’]/g,"'"),w=norm(text),g=GOAL[stage()],out=[],add=(ok,t)=>out.push([ok,t]);
+ let rest=' '+w.join(' ')+' ';const con=[];for(const c of [...CON].sort((a,b)=>b.length-a.length)){if(rest.includes(' '+c+' ')){con.push(c);rest=rest.split(' '+c+' ').join(' ~ ')}}
+ add(w.length>=g.w,`길이: ${w.length}단어 (이번 단계 목표 ${g.w}단어)`+(w.length>=g.w?'':'. 언제, 누구와, 왜, 기분 중 하나를 더 붙이세요.'));
+ add(con.length>=g.c,`연결어: ${con.length}종류 (목표 ${g.c}종류)`+(con.length?` · ${con.slice(0,8).join(', ')}`:'')+(con.length>=g.c?'':'. because, when, on top of that을 넣어 보세요.'));
+ if(sec>=10){const v=Math.round(w.length/sec*60);add(v>=80&&v<=170,`속도: 분당 ${v}단어`+(v<80?'. 멈춤이 길었어요. Let me see... 로 빈 시간을 채우세요.':v>170?'. 조금 빨라요. 문장 사이에 숨을 쉬세요.':''))}
+ if(CHAIN[ty]){const u=usedPat(text);if(u.length)add(true,`만능패턴 ${u.length}개 사용: ${u.slice(0,3).map(p=>p.f.replace(/~\.?/,'...')).join(' / ')}`);else if(w.length<g.w)add(false,`패턴으로 문장을 하나 더 만들어 보세요: ${chain(ty)[0].f.replace(/~\.?/,'...')}`)}
+ let past=0;const pres=[];w.forEach((x,i)=>{if(PAST.has(x)||(/^[a-z]{3,}ed$/.test(x)&&!/^(need|bed)$/.test(x)))past++;else if(PRES.has(x)&&!/^(to|can|could|did|didn't|would|will|not|couldn't|wouldn't|and|or)$/.test(w[i-1]||''))pres.push(x)});
+ if(ty=='exp')add(past>=4&&pres.length<=past*.5,`과거 시제: 과거형 ${past}개, 현재형 ${pres.length}개`+(pres.length>1?`. 과거로 바꿀지 확인: ${[...new Set(pres)].slice(0,6).join(', ')}`:past<4?'. 있었던 일은 과거형으로 말하세요.':''));
+ const emo=[...new Set((low.match(EMO)||[]))];if(ty=='exp')add(emo.length>0,emo.length?`감정 표현: ${emo.slice(0,5).join(', ')}`:'감정 표현이 없어요. I was so relieved. 같은 문장을 하나 넣으세요.');
+ if(ty=='ask'){const q=(low.match(/\b(what|when|where|how|which|who|do you|does|is there|are there|can i|could|would|is it)\b/g)||[]).length;add(q>=3,`질문 표현 ${q}개 (3개 이상 권장)`)}
+ const cnt={};w.forEach(x=>{if(/^(very|really|good|nice|so|like|actually)$/.test(x))cnt[x]=(cnt[x]||0)+1});const rep=Object.entries(cnt).filter(x=>x[1]>=4);if(rep.length)add(false,`반복: ${rep.map(x=>x[0]+' '+x[1]+'번').join(', ')}. incredibly, fairly, amazing 같은 말로 바꿔 보세요.`);
+ const er=ERR.filter(e=>e[0].test(low));er.forEach(e=>add(false,`"${low.match(e[0])[0]}" → ${e[1]}`));
+ const end=/(that's|that is) (about it|why|pretty much|all|how|what|the|exactly)|\bso yeah\b|overall|to sum up|sum up|all things considered|bottom line|end of the day|since (then|that)|ever since|after that,? i|looking back|turned (into|out)|memory|memorable|thank you|let me know|nice to meet|i('ll| will) never forget|\bso (i|music|it|yeah)\b|it (really )?helps me|in the end|made my day/i.test(low.split(/\s+/).slice(-28).join(' '));
+ add(end,end?'마무리 문장이 있어요.':"뚜렷한 마무리 표현을 못 찾았어요. 내용이 정리됐다면 괜찮고, 아니면 So yeah, that's why I like it. 으로 닫으세요.");
+ return{n:w.length,out}}
+const anHTML=a=>`<ul class="chk">${a.out.map(([ok,t])=>`<li class="${ok?'':'x'}"><span>${esc(t)}</span></li>`).join('')}</ul><p class="sub">단어 수와 문형을 규칙으로 센 결과예요. 등급 판정이 아니고, 문장 부호가 없는 받아쓰기에서는 놓치는 오류가 있어요.</p>`;
+/* ===== AI ===== */
+const LVT=()=>S.lv==2?'NM~NH':LV[S.lv];
+const RULE=()=>`나는 OPIc을 준비하는 한국인이야. 현재 예상 등급은 ${LVT()}, 목표는 ${LV[S.goal]}야. 약한 부분: ${Object.entries(S.scores).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]+' '+x[1]+'점').join(', ')}.`;
+const fbPrompt=(q,text,sec)=>`${RULE()}
+아래 답변을 OPIc 채점 관점(과업 수행, 문단 구성, 시제와 문법, 어휘, 이해하기 쉬운 정도)에서 피드백해 줘. 음성 받아쓰기라 문장 부호가 없거나 단어가 잘못 인식됐을 수 있어.
+
+[질문] ${q.q}
+[유형] ${TYPES[q.ty]||q.ty}
+[답변 시간] ${sec?sec+'초':'모름'}
+[내 답변]
+${text||'(첨부한 음성을 들어 줘)'}
+
+한국어로 다음 순서로 답해 줘. 칭찬만 하지 말고 솔직하게.
+1. 잘한 점 1개
+2. 등급을 가장 많이 깎는 문제 2개와 이유
+3. 틀린 문장 → 고친 문장 (한 줄씩, 짧은 이유)
+4. 내 이야기와 내용은 유지하고 지금보다 한 단계만 높인 답변. 내가 외울 수 있는 쉬운 영어로.
+5. 오늘 외울 문장 3개`;
+const mockPrompt=r=>`${RULE()}
+아래는 OPIc 연습 모의고사 답변이야. 전체를 보고 한국어로 솔직하게 분석해 줘.
+1. 전체에서 반복되는 약점 3개 (예문 인용)
+2. 유형별(묘사, 루틴, 경험, 상황극) 수행 정도
+3. 텍스트만 본 대략의 예상 등급 범위와 근거. 불확실하면 불확실하다고 말해 줘.
+4. 다음 일주일 동안 할 일 3개
+
+${r.map((a,i)=>`[Q${i+1} ${TYPES[a.q.ty]}] ${a.q.q}\n[답변 ${a.sec||0}초] ${a.text||'(답변 없음)'}`).join('\n\n')}`;
+const jsonPrompt=`아래 오픽 자료를 내 연습 앱에 넣을 JSON으로 바꿔 줘. 설명 없이 JSON만 출력해.
+형식:
+{"cards":[{"en":"영어 표현","ko":"뜻","ex":"짧은 예문"}],
+"scripts":[{"topic":"주제 코드","type":"유형 코드","q":"영어 질문","k":"한국어 질문","lines":[{"s":"i","en":"영어 문장","ko":"한국어 해석"}]}]}
+주제 코드: ${Object.entries(TOPICS).map(([k,v])=>k+'='+v[0]).join(', ')}
+유형 코드: ${Object.entries(TYPES).map(([k,v])=>k+'='+v).join(', ')}
+s는 i=도입, b=배경, h=하이라이트, e=마무리. 문장은 한 줄에 하나씩 나눠. 내 상황에 맞게 바꿀 부분은 *별표*로 감싸. 자료에 틀린 영어가 있으면 고쳐서 넣어.
+
+[자료]
+(여기에 자료를 붙여넣거나 파일을 첨부)`;
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요. AI 채팅에 붙여넣으세요.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'복사했어요. AI 채팅에 붙여넣으세요.':'복사가 막혀 있어요.')}}
+async function wav64(blob){const c=new (window.AudioContext||window.webkitAudioContext)(),b=await c.decodeAudioData(await blob.arrayBuffer());c.close();const n=Math.ceil(b.duration*16000),o=new OfflineAudioContext(1,n,16000),s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();const d=(await o.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(p,t)=>[...t].forEach((x,i)=>v.setUint8(p+i,x.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);d.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+ const u=new Uint8Array(v.buffer);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)}
+async function gemini(prompt,blob){const parts=[{text:prompt}];if(blob){try{parts.push({inlineData:{mimeType:'audio/wav',data:await wav64(blob)}});parts[0].text+='\n\n음성도 첨부했어. 6. 발음과 억양에서 고칠 점 2개도 알려 줘.'}catch(e){}}
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.gmodel)}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':S.gkey},body:JSON.stringify({contents:[{role:'user',parts}]})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(r.status==429?'무료 사용 한도에 걸렸어요. 잠시 후 다시 하거나 요청문 복사를 쓰세요.':r.status==404?'모델 이름이 맞지 않아요. 설정에서 모델 목록을 불러와 고르세요.':(j.error?.message||'오류 '+r.status));
+ const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(!t)throw Error('빈 답변이 왔어요. 다시 시도하세요.');return t}
+/* ===== 말하기 패널 ===== */
+let P=null; // {q,text,sec,blob,url,an,fb}
+const panel=(q)=>{if(P?.q.id!=q.id){if(P?.url)URL.revokeObjectURL(P.url);P={q,text:'',sec:0}}
+ return`<div id="panel"><div class="clock" id="clk">${mmss(P.sec)}</div>
+ <p style="text-align:center" class="sub" id="mst">${SR||canRec()?'1분 30초를 목표로 말해 보세요.':'이 화면에서는 마이크를 쓸 수 없어요. 아래 칸을 누르고 키보드의 마이크로 말하세요.'}</p>
+ <button class="rec full big" data-a="mic">${ic('mic')} <span id="mbt">말하기 시작</span></button>
+ <label for="ptx">내 답변 <span class="sub">(받아쓰기 결과를 고치거나 직접 써도 돼요)</span></label><textarea id="ptx" lang="en" spellcheck="false" placeholder="말하면 여기에 영어로 적혀요.">${esc(P.text)}</textarea>
+ <div id="pau">${P.url?`<audio controls src="${P.url}"></audio>`:''}</div>
+ <div class="row" style="margin-top:10px"><button class="pri g" data-a="an">답변 점검</button><button class="g" data-a="fbcopy">AI 요청문 복사</button>${S.gkey?'<button class="g" data-a="fbai">AI 피드백 받기</button>':''}</div>
+ <div id="pan">${P.an?anHTML(P.an):''}</div><div id="pfb">${P.fb?`<h2>AI 피드백</h2><div class="box fb">${esc(P.fb)}</div>`:''}</div></div>`};
+let tick;
+async function micToggle(){const b=$('#mbt');if(Mic.busy)return;Mic.busy=true;try{
+ if(Mic.on){clearInterval(tick);b.textContent='정리하는 중';const cur=P,r=await Mic.stop();cur.sec=r.sec;if(r.text&&cur.pre!=null)cur.text=(cur.pre+' '+r.text).trim();if(r.blob){if(cur.url)URL.revokeObjectURL(cur.url);cur.blob=r.blob;cur.url=URL.createObjectURL(r.blob)}
+  if(P===cur&&$('#panel')){$('#ptx').value=cur.text;if(cur.url)$('#pau').innerHTML=`<audio controls src="${cur.url}"></audio>`;$('#mbt').textContent='다시 말하기';$('#mst').textContent=cur.text?'답변 점검을 눌러 보세요.':cur.url?'녹음됐어요. 들으면서 아래에 적거나 AI로 보내세요.':'받아쓴 내용이 없어요. 키보드 마이크를 써 보세요.'}}
+ else{P.pre='';P.text='';P.an=P.fb=null;$('#pan').innerHTML=$('#pfb').innerHTML='';$('#ptx').value='';const k=await Mic.start(t=>{const x=$('#ptx');if(x&&Mic.on){P.text=t;x.value=t}});$('#mbt')&&($('#mbt').textContent='끝내기');if($('#mst'))$('#mst').textContent=!k?'시간만 재는 중이에요. 아래 칸에 키보드 마이크로 말하세요.':k=='stt'?'듣고 받아쓰는 중':k=='rec'?'녹음 중':'녹음하며 받아쓰는 중';
+  clearInterval(tick);tick=setInterval(()=>{const c=$('#clk');if(c&&Mic.on)c.textContent=mmss((Date.now()-Mic.t0)/1000)},500)}
+ }finally{Mic.busy=false}}
+const saveAns=()=>{const t=P.text.trim();if(!t||P.saved==t)return;P.saved=t;S.hist.unshift({d:day(),id:P.q.id,q:P.q.q,ty:P.q.ty,text:t,sec:P.sec,n:norm(t).length});S.hist.length=Math.min(S.hist.length,150);bump('s')};
+/* ===== 화면 ===== */
+const top_=(t,back,extra='')=>`<div class="top">${back?`<button data-a="go" data-v="${back}" aria-label="뒤로">${ic('back')}</button>`:''}<h1>${t}</h1>${extra}</div>`;
+const seg=(name,cur,opts)=>`<div class="seg">${opts.map(([v,t])=>`<button data-a="${name}" data-v="${v}" aria-pressed="${cur==v}">${t}</button>`).join('')}</div>`;
+const STG=[,['문장 만들기','한 문장을 끝까지 말하기'],['문장 잇기','because, when으로 문장을 묶기'],['문단 유지하기','경험을 과거형 문단으로 말하기'],['흔들림 없이 유지','비교와 사회 이슈까지 문단으로']];
+const V={};
+V.home=()=>{const l=S.log[day()]||{c:0,l:0,d:0,s:0},nx=getQ(PATH.find(i=>steps(i)<4)||'home-e'),dd=S.exam?Math.round((new Date(S.exam+'T00:00')-new Date(day()+'T00:00'))/864e5):null;
+ let st=0;for(let i=S.log[day()]?0:-1;S.log[day(i)];i--)st++;
+ const T=[['표현 15개 복습',l.c,15,'cards'],[`스크립트: ${tpn(nx.tp)}${nx.ty=='self'?'':' '+TYPES[nx.ty]}`,l.l,1,'s-'+nx.id],['패턴 · 문장 잇기 훈련 8문제',l.d,8,'drill'],['소리 내어 답변 1개',l.s,1,'s-'+nx.id+'-4']];
+ const sk=Object.entries(S.scores).sort((a,b)=>a[1]-b[1]);
+ return`<section class="band"><div class="row"><h1 class="g">${LV[S.goal]}까지 가는 길</h1><button data-a="go" data-v="set" aria-label="설정" style="background:none;border:0;padding:8px">${ic('gear')}</button></div>
+ <div class="wave" role="img" aria-label="현재 ${LVT()}, 목표 ${LV[S.goal]}">${LV.map((x,i)=>`<div class="${i==S.goal?'goal':i<=S.lv?'on':''}"><i style="height:${14+i*10}px"></i>${x}</div>`).join('')}</div>
+ <p><b>지금 단계: ${STG[stage()][0]}</b><br><span class="sub">${STG[stage()][1]}${dd!=null?` · 시험 ${dd>0?'D-'+dd:dd==0?'오늘':'지남'}`:''}${st>1?` · ${st}일 연속`:''}</span></p></section>
+ <h2>오늘 할 일</h2><div class="list">${T.map(([t,n,g,v])=>`<button class="it" data-a="go" data-v="${v}"><span class="dot ${n>=g?'d':''}">${n>=g?'✓':''}</span><span class="g">${esc(t)}</span><span class="sub">${Math.min(n,g)}/${g}</span></button>`).join('')}</div>
+ <h2>약한 부분부터</h2><p class="sub">12월 26일 오픽미 레벨테스트(3문항) 점수예요. 설정에서 바꿀 수 있어요.</p>${sk.map(([k,v],i)=>`<div class="skill"><span>${k}</span><div class="bar"><i class="${i<3?'w':''}" style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="g" style="flex-basis:40%" data-a="dr" data-v="pat">패턴</button><button class="g" style="flex-basis:40%" data-a="dr" data-v="link">문장 잇기</button><button class="g" style="flex-basis:40%" data-a="dr" data-v="past">과거로</button><button class="g" style="flex-basis:40%" data-a="dr" data-v="grow">살 붙이기</button></div>
+ <h2>더 보기</h2><div class="list">${[['guide','시험 안내와 전략','구성, 난이도, 설문, 채점 기준'],['hist','내 답변 기록',`${S.hist.length}개 저장됨`],['add','자료 추가','새 스크립트와 표현 넣기'],['set','설정과 백업','시험일, 음성, AI 연결']].map(([v,t,s])=>`<button class="it" data-a="go" data-v="${v}"><span class="g"><b>${t}</b><span class="sub">${s}</span></span></button>`).join('')}</div>`};
+let tf='path';
+V.scripts=()=>{const all=QS();let h='';const item=q=>`<button class="it" data-a="go" data-v="s-${q.id}"><span class="g"><b>${esc(tpn(q.tp))} · ${TYPES[q.ty]}</b><span class="sub">${esc(q.k)}</span></span>${q.ln?`<span class="tag ${steps(q.id)>=4?'k':''}">${steps(q.id)}/4</span>`:'<span class="tag">질문</span>'}</button>`;
+ if(tf=='path')h=`<p class="sub">위에서부터 하나씩 하면 돼요. 묘사, 루틴, 경험 순서로 한 주제를 끝냅니다.</p><div class="list">${[...S.cs.map(a=>a[0]),...PATH].map(i=>item(getQ(i))).join('')}</div>`;
+ else if(tf=='exp')h=`<p class="sub">27점이 나온 경험 유형만 모았어요. 같은 이야기를 여러 주제에 돌려쓰면 외울 양이 줄어요.</p><div class="list">${all.filter(q=>q.ty=='exp').map(item).join('')}</div>`;
+ else h=`<p class="sub">숫자는 보내주신 오픽미 자료 31회분(155세트)에 나온 횟수예요. 실제 시험 확률은 아니에요.</p>`+Object.entries(TOPICS).sort((a,b)=>b[1][2]-a[1][2]).map(([k,t])=>{const qs=all.filter(q=>q.tp==k);return qs.length?`<details><summary>${t[0]} <span class="tag ${t[1]=='돌발'?'y':''}">${t[1]}</span> ${t[2]?`<span class="sub">${t[2]}번</span>`:''}</summary><div>${qs.map(item).join('')}</div></details>`:''}).join('');
+ return top_('스크립트')+seg('tf',tf,[['path','추천 순서'],['topic','주제별'],['exp','경험만']])+h};
+const SN={i:'도입',b:'배경과 묘사',h:'하이라이트',e:'마무리'};
+let playing=-1,sc={},rev={},showKo=true,editing=false;
+V.s=(id,st)=>{const q=getQ(id);if(!q)return top_('없는 스크립트예요','scripts');const L=lines(q);st=+st||(q.ln?1:4);let sec='',h='';
+ const head=top_(`${esc(tpn(q.tp))} · ${TYPES[q.ty]}`,'scripts')+`<div class="box"><div class="en"><b>${esc(q.q)}</b></div><p class="ko">${esc(q.k)}</p><button data-a="say" data-v="${esc(q.q)}">${ic('play')} 질문 듣기</button></div>`;
+ if(!q.ln)return head+`<h2>답변 틀</h2><div class="box en">${FRAMES[q.ty].map(f=>`<p>${esc(f)}</p>`).join('')}</div>`+chainHTML(q)+panel(q);
+ const tabs=seg('st',st,[[1,'듣기'],[2,'따라 말하기'],[3,'떠올리기'],[4,'내 답변']]);
+ if(editing)return head+`<h2>내 이야기로 고치기</h2><p class="sub">한 줄에 한 문장씩 영어로 쓰세요. 고친 문장은 한국어 해석이 빠질 수 있어요.</p><textarea id="edt" lang="en" style="min-height:300px">${esc(L.map(x=>plain(x.en)).join('\n'))}</textarea><div class="row" style="margin-top:10px"><button class="pri g" data-a="edsave">저장</button><button class="g" data-a="edcopy">AI에게 맡길 요청문 복사</button><button class="g" data-a="edreset">원래대로</button><button data-a="edit">취소</button></div>`;
+ if(st<4)L.forEach((x,i)=>{if(x.s&&x.s!=sec){sec=x.s;h+=`<p class="sec">${SN[sec]||''}</p>`}
+  const en=plain(x.en);
+  if(st==1)h+=`<div class="ln ${playing==i?'now':''}" id="l${i}"><div class="en">${mk(x.en)}</div>${showKo&&x.ko?`<div class="ko">${esc(x.ko)}</div>`:''}<div class="row"><button data-a="one" data-v="${i}">${ic('play')} 듣기</button></div></div>`;
+  if(st==2){const r=sc[i];let t=esc(en);if(r?.miss?.length){const m=[...r.miss];t=en.split(' ').map(w=>{const k=m.indexOf(norm(w)[0]);if(k<0)return esc(w);m.splice(k,1);return`<span class="miss">${esc(w)}</span>`}).join(' ')}
+   h+=`<div class="ln" id="l${i}"><div class="en">${t}</div><div class="row"><button data-a="one" data-v="${i}">${ic('play')} 듣기</button><button class="${r?.on?'rec':''}" data-a="shadow" data-v="${i}">${ic('mic')} ${r?.on?'끝내기':'말하기'}</button>${r&&r.p!=null?`<span class="tag ${r.p>=80?'k':'y'}">일치 ${r.p}%</span>`:''}${r?.url?`<audio controls src="${r.url}"></audio>`:''}</div></div>`}
+  if(st==3)h+=`<div class="ln"><div class="ko" style="font-size:16px">${esc(x.ko||'다음 문장')}</div>${rev[i]?`<div class="en">${mk(x.en)}</div><div class="row"><button data-a="one" data-v="${i}">${ic('play')} 듣기</button></div>`:`<div class="row"><span class="en">${esc(en.split(' ').slice(0,2).join(' '))} ...</span><button data-a="rev" data-v="${i}">답 보기</button></div>`}</div>`});
+ const done=(S.done[id]||[]).includes(st);
+ const ctl=`<div class="row">${st==1?`<button class="pri" data-a="all">${ic('play')} ${playing>=0?'멈추기':'전체 듣기'}</button><button data-a="ko">해석 ${showKo?'끄기':'켜기'}</button>`:''}${q.own||S.edit[id]?'':`<select data-c="view" aria-label="답변 길이" style="width:auto">${[[1,'기초 답변'],[2,'IH 답변'],[3,'AL 답변']].map(([v,t])=>`<option value="${v}" ${vlv()==v?'selected':''}>${t}</option>`).join('')}</select>`}<button data-a="edit">내 이야기로</button>${q.own?'<button data-a="delown">삭제</button>':''}</div>`;
+ const tip={1:'노란 부분은 내 상황에 맞게 바꾸는 자리예요. 전체를 한 번 듣고 소리 내어 읽으세요.',2:'듣고 바로 따라 말하세요. 일치율은 음성 인식이 알아들은 단어 비율이고 발음 점수가 아니에요.',3:'한국어만 보고 영어로 먼저 말한 뒤 답을 확인하세요.',4:'스크립트를 보지 않고 말하세요. 틀려도 끝까지 이어 가는 게 연습이에요.'}[st];
+ return head+tabs+`<p class="sub">${tip}</p>`+(st==4?chainHTML(q)+panel(q):ctl+h)+`<div style="margin-top:18px"><button class="full big ${done?'':'pri'}" data-a="fin" data-v="${st}">${st<4?(done?'다음 단계로':'이 단계 끝내고 다음으로'):done?'완료됨':'이 스크립트 완료'}</button></div>`};
+/* 표현 */
+let ct='study',cf='전체',cq='',deck=null,ci=0,flip=false;
+const iv=[0,1,3,7,14,30];
+const mkDeck=()=>{const C=CARDS(),t=day(),due=C.filter(c=>S.cards[c.en]&&S.cards[c.en][1]<=t),nw=C.filter(c=>!S.cards[c.en]).sort((a,b)=>(b.m?1:0)-(a.m?1:0));deck=[...shuf(due).slice(0,30),...nw.slice(0,10)];ci=0;flip=false};
+V.cards=()=>{const C=CARDS(),kn=C.filter(c=>(S.cards[c.en]||[0])[0]>=3).length;let h='';
+ if(ct=='study'){if(!deck)mkDeck();const c=deck[ci];
+  h=c?`<p class="sub">${ci+1} / ${deck.length} · 뜻을 보고 영어로 먼저 말한 뒤 카드를 누르세요.</p><button class="card" data-a="flip"><span class="tag" style="justify-self:center;background:#1c1b2e1a;color:#1c1b2e">${esc(c.c)}</span><span class="q" style="margin-top:12px">${esc(flip?c.en:c.ko)}</span>${flip?`<span class="ko">${esc(c.ko)}</span><span class="en" style="margin-top:12px">${esc(c.ex)}</span>`:''}</button>
+  <div class="row" style="margin-top:12px">${flip?`<button data-a="say" data-v="${esc(c.en.replace(' / ',', ')+'. '+c.ex)}" aria-label="듣기">${ic('play')}</button><button class="g" data-a="gr" data-v="0">모름</button><button class="g" data-a="gr" data-v="1">애매</button><button class="g pri" data-a="gr" data-v="2">알아요</button>`:'<button class="full big pri" data-a="flip">답 보기</button>'}</div>`
+  :`<div class="box"><h3>오늘 카드를 다 봤어요</h3><p class="sub">아는 표현은 며칠 뒤에 다시 나와요. 답변할 때 두 개만 골라 써 보세요.</p><button class="pri" data-a="more">10개 더 하기</button></div>`}
+ else{const cats=['전체',...new Set(C.map(c=>c.c))],F=C.filter(c=>(cf=='전체'||c.c==cf)&&(!cq||(c.en+c.ko).toLowerCase().includes(cq.toLowerCase())));
+  h=`<input id="cq" type="search" placeholder="표현이나 뜻 검색" value="${esc(cq)}" aria-label="표현 검색"><div class="chips">${cats.map(c=>`<button data-a="cf" data-v="${esc(c)}" aria-pressed="${cf==c}">${esc(c)}</button>`).join('')}</div><div class="list" id="clist">${F.map(cardRow).join('')||'<p>찾는 표현이 없어요.</p>'}</div>`}
+ return top_('표현')+`<p class="sub">전체 ${C.length}개 중 ${kn}개를 익혔어요.</p>`+seg('ct',ct,[['study','외우기'],['list','전체 보기']])+h};
+const cardRow=c=>`<div class="ln"><div class="row"><b class="g en">${esc(c.en)}</b><button data-a="say" data-v="${esc(c.en.replace(' / ',', ')+'. '+c.ex)}" aria-label="듣기">${ic('play')}</button>${c.c=='내 자료'?`<button data-a="delcard" data-v="${esc(c.en)}">삭제</button>`:''}</div><div>${esc(c.ko)}</div><div class="ko en" style="font-size:15px">${esc(c.ex)}</div></div>`;
+/* 훈련 */
+const PATS=PAT_RAW.split('\n').map(x=>{const[g,f,k,v]=x.split('|');return{g,f,k,v:v.split(';').map(y=>y.split('='))}});
+const fill=(p,j)=>{const[c,e]=p.v[j];return{en:p.f.replace('~',e),cue:c}};
+const slot=f=>esc(f).replace('~','<mark>&nbsp;~&nbsp;</mark>');
+const chain=ty=>(CHAIN[ty]||[]).map(k=>PATS.find(p=>p.f.startsWith(k)));
+const chainHTML=q=>CHAIN[q.ty]?`<details><summary>이어 말할 패턴 보기</summary><div><p class="sub">위에서 아래로 이으면 답변 뼈대가 돼요. ~만 내 이야기로 바꾸세요.</p>${chain(q.ty).map(p=>`<p class="en">${slot(p.f)}<br><span class="ko">${esc(p.k)}</span></p>`).join('')}</div></details>`:'';
+const usedPat=t=>{const w=' '+norm(t).join(' ')+' ';return PATS.filter(p=>{let i=0;return p.f.split('~').map(x=>norm(x).join(' ')).filter(x=>x.split(' ').length>1||x.length>6).every(x=>{const k=w.indexOf(' '+x+' ',i);i=k+1;return k>=0})})};
+let pg='전체',pj=0;
+let dk='pat',di=null,ds=false,dl='';
+const DR={pat:()=>PATS.map(p=>({a:[p.f],p,b:fill(p,pj).en,c:p.g})),past:()=>DR_PAST.split('\n').map(x=>{const[a,b,c]=x.split('|');return{a:[a],b,c}}),link:()=>DR_LINK.split('\n').map(x=>{const[a,a2,c,b]=x.split('|');return{a:[a,a2],b,c}}),grow:()=>DR_GROW.split('\n').map(x=>{const[a,c,b]=x.split('|');return{a:[a],b,c}})};
+const nextD=()=>{pj=Math.floor(Math.random()*3);const D=DR[dk](),n=D.length,a=[...Array(n).keys()].filter(i=>(i!=di||n==1)&&(dk!='pat'||pg=='전체'||D[i].c==pg));const s=i=>(S.dr[dk+i]||0)+Math.random()*1.5;di=a.sort((x,y)=>s(x)-s(y))[0];ds=false;dl=''};
+V.drill=()=>{if(di==null)nextD();const d=DR[dk]()[di],T={pat:['패턴','틀에 낱말만 바꿔 넣어 문장 전체를 말하세요.'],past:['과거로 바꾸기','있었던 일처럼 과거형으로 바꿔 말하세요.'],link:['문장 잇기','두 문장을 연결어로 하나로 이어 말하세요.'],grow:['살 붙이기','힌트에 답하면서 3~4문장으로 늘려 말하세요.']}[dk];
+ return top_('훈련')+seg('dk',dk,[['pat','패턴'],['link','문장 잇기'],['past','과거로'],['grow','살 붙이기']])+(dk=='pat'?`<div class="chips">${['전체',...new Set(PATS.map(p=>p.g))].map(g=>`<button data-a="pg" data-v="${g}" aria-pressed="${pg==g}">${g}</button>`).join('')}</div>`:'')+`<p class="sub">${T[1]} 오늘 ${(S.log[day()]||{d:0}).d}문제 했어요.</p>
+ <div class="box">${d.a.map(x=>`<p class="en" style="font-size:20px"><b>${dk=='pat'?slot(x):esc(x)}</b></p>`).join('')}${dk=='pat'?`<p class="ko">${esc(d.p.k)}</p><p><b>~ 자리: ${esc(d.p.v[pj][0])}</b></p>`:dk=='link'?`<span class="tag y">${esc(d.c)}</span>`:dk=='grow'?d.c.split(' / ').map(x=>`<span class="tag y">${esc(x)}</span>`).join(' '):''}</div>
+ <label for="dtx">내 답 <span class="sub">(말로만 해도 돼요)</span></label><textarea id="dtx" lang="en" style="min-height:80px">${esc(dl)}</textarea>
+ ${ds?`<div class="box"><p class="en"><b>${esc(d.b)}</b></p>${dk=='past'?`<p class="ko">${esc(d.c)}</p>`:''}${dk=='pat'?`<p class="sub">다른 말로도 바꿔 보세요</p>${d.p.v.map((_,j)=>j).filter(j=>j!=pj).map(j=>`<p class="en">${esc(fill(d.p,j).en)}</p>`).join('')}`:''}${dk!='grow'&&dl.trim()?`<p class="sub">내 답과 단어 ${match(d.b,dl).p}% 일치. 다른 표현도 맞을 수 있어요.</p>`:''}<button data-a="say" data-v="${esc(d.b)}">${ic('play')} 듣기</button></div><div class="row"><button class="g big" data-a="dg" data-v="0">다시 볼래요</button><button class="g big pri" data-a="dg" data-v="1">맞았어요</button></div>`:'<button class="full big pri" style="margin-top:10px" data-a="ds">답 확인</button>'}`};
+/* 모의고사 */
+const RPS=[['cafe',["Call the café",'rp-ask'],["I'm sorry, but there is a problem. You ordered a drink to go, but when you got home, you found it was the wrong one. Call the café, explain the situation, and suggest two or three solutions.","주문한 음료가 잘못 나왔습니다. 전화해서 설명하고 해결책을 제시하세요."],'cafe-e'],
+['trip',['','rp-ask2'],["There is a problem with your hotel reservation. The hotel says there is no room under your name. Explain the situation and suggest two or three alternatives.","호텔 예약이 누락됐습니다. 설명하고 대안을 제시하세요."],'trip-e'],
+['shop',["You want to buy a new jacket. Call the store and ask three or four questions about their products.","새 재킷을 사려고 합니다. 가게에 전화해서 서너 가지를 물어보세요."],['','rp-fix2'],'shop-e'],
+['appt',["You want to meet a friend this weekend. Call your friend and ask three or four questions to make plans.","주말에 친구를 만나려 합니다. 전화해서 약속을 잡기 위한 질문을 하세요."],['','rp-fix'],'rp-exp'],
+['tech',["Your friend has just bought a new phone, and you are thinking about buying the same one. Ask your friend three or four questions about it.","친구가 새 휴대폰을 샀습니다. 서너 가지를 물어보세요."],["You borrowed your friend's laptop, but you accidentally broke it. Call your friend, explain what happened, and suggest two or three ways to solve the problem.","빌린 노트북을 고장 냈습니다. 설명하고 해결책을 제시하세요."],'tech-e'],
+['health',["You need to see a doctor. Call the clinic and ask three or four questions about making an appointment.","병원에 전화해서 예약에 필요한 질문을 하세요."],["You have a doctor's appointment today, but something came up and you can't go. Call the clinic, explain, and suggest alternatives.","오늘 진료에 갈 수 없습니다. 설명하고 대안을 제시하세요."],'x16']];
+const HARD=[['al-movie',["What are some recent trends or issues people talk about when it comes to movies? Explain in detail.","요즘 영화와 관련된 이슈나 유행을 설명해 주세요."]],[["How has technology changed the way people live compared to the past? Give specific examples.","기술이 생활을 어떻게 바꿨는지 과거와 비교해 주세요."],'al-tech'],['al-net',["What concerns do people in your country have about the Internet these days?","사람들이 인터넷에 대해 걱정하는 점은 무엇인가요?"]],[["How has recycling in your country changed over the years?","재활용 방식이 예전과 어떻게 달라졌나요?"],'al-recy'],['home-c',["What housing problems do people in your country talk about these days?","요즘 사람들이 이야기하는 주거 문제는 무엇인가요?"]],[["Compare the way people took care of their health in the past with how they do it now.","예전과 지금의 건강 관리 방식을 비교해 주세요."],["What health issues are people in your country concerned about these days?","요즘 사람들이 걱정하는 건강 문제는 무엇인가요?"]],[["How are restaurants today different from restaurants in the past?","요즘 음식점은 예전과 어떻게 다른가요?"],["Tell me about a food-related issue that has been in the news recently.","최근 뉴스에 나온 음식 관련 이슈를 말해 주세요."]]];
+const EASY=[['movie',"I also enjoy watching movies. Ask me three or four questions about the movies I like.","저도 영화를 좋아해요. 제가 좋아하는 영화에 대해 서너 가지 질문해 주세요."],['home',"I live in an apartment with my family. Ask me three or four questions about my home.","저는 가족과 아파트에 살아요. 제 집에 대해 질문해 주세요."],['cafe',"I often go to a café near my office. Ask me three or four questions about that café.","저는 회사 근처 카페에 자주 가요. 그 카페에 대해 질문해 주세요."],['music',"I love listening to music. Ask me three or four questions about my favorite music.","저는 음악을 좋아해요. 제 음악 취향에 대해 질문해 주세요."],['trip',"I'm planning a trip next month. Ask me three or four questions about my trip.","저는 다음 달에 여행을 가요. 제 여행에 대해 질문해 주세요."]];
+let M=null,mt;
+const inl=(x,tp,ty)=>typeof x=='string'?getQ(x):x[0]===''||/^rp-/.test(x[1])?getQ(x[1]):{id:'m'+Math.random(),tp,ty,q:x[0],k:x[1]};
+const tail=(hard,used=[])=>{if(hard){const h=pick(HARD);return[inl(h[0],'tech','cmp'),inl(h[1],'tech','iss')]}const e=pick(EASY.filter(x=>!used.includes(x[0])));return[QS().find(q=>q.tp==e[0]&&q.ty=='desc'),{id:'m'+Math.random(),tp:e[0],ty:'ask',q:e[1],k:e[2]}]};
+const combo=t=>['desc','rout','exp'].map(y=>pick(QS().filter(q=>q.tp==t&&q.ty==y&&q.id!='rp-exp'&&!q.own))).filter(Boolean);
+function build(full,hard){const ok=t=>combo(t).length==3,sv=shuf(S.survey.filter(ok)),un=shuf(Object.keys(TOPICS).filter(t=>TOPICS[t][1]=='돌발'&&ok(t)));
+ if(!full)return combo(sv[0]||'home');
+ const ts=shuf([sv[0]||'home',sv[1]||'movie',un[0]]),rp=pick(RPS.filter(r=>!ts.includes(r[0])));
+ return[getQ('self'),...ts.flatMap(combo),inl(rp[1],rp[0],'ask'),inl(rp[2],rp[0],'fix'),getQ(rp[3]),...tail(hard,[...ts,rp[0]])]}
+const left=()=>Math.max(0,M.end-Date.now());
+V.mock=()=>{if(M?.res)return mockRes();if(M?.adj)return top_('난이도 재조정')+`<div class="box"><p>7번까지 끝났어요. 남은 문제의 난이도를 고르세요. 남은 시간은 계속 흘러요.</p></div>${[[-1,'쉬운 질문'],[0,'비슷한 질문'],[1,'어려운 질문']].map(([v,t])=>`<button class="full big" style="margin-bottom:8px" data-a="adj" data-v="${v}">${t}</button>`).join('')}`;
+ if(M){const a=M.a[M.i];return`<div class="top"><div class="nums g">${M.a.map((_,i)=>`<span class="${i<M.i?'d':i==M.i?'n':''}">${i+1}</span>`).join('')}</div><b id="mt" style="flex:none">${mmss(left()/1000)}</b></div>
+ <div class="box" style="text-align:center"><p class="sub">Question ${M.i+1} of ${M.a.length}</p><button class="pri big" data-a="mq" ${a.pl>=2?'disabled':''}>${ic('play')} ${a.pl?'한 번 더 듣기':'질문 듣기'} (${2-a.pl}회 남음)</button>${a.see?`<p class="en" style="text-align:left">${esc(a.q.q)}</p>`:'<p><button data-a="msee">글로 보기 (연습용)</button></p>'}</div>
+ <div class="clock" id="mclk">${mmss(a.sec||0)}</div><button class="rec full big" data-a="mrec">${ic('mic')} <span id="mrb">${a.sec?'다시 답하기':'답변 시작'}</span></button>
+ <label for="mtx">받아쓴 답변</label><textarea id="mtx" lang="en" spellcheck="false" placeholder="받아쓰기가 안 되면 여기에 키보드 마이크로 말하세요.">${esc(a.text)}</textarea>
+ <div class="row" style="margin-top:12px"><button data-a="mquit">그만하기</button><button class="g pri big" data-a="mnext">${M.i+1<M.a.length?'다음 문제':'시험 끝내기'}</button></div>`}
+ return top_('모의고사')+`<p class="sub">문제 구성은 보내주신 자료의 31회분 형식을 따랐어요. 실제 시험 문제는 아니에요.</p><h2>설문에서 고를 주제</h2><div class="surv">${Object.entries(TOPICS).filter(([k,t])=>t[1]=='선택'&&k!='tv').map(([k,t])=>`<label><input type="checkbox" data-c="surv" value="${k}" ${S.survey.includes(k)?'checked':''}>${t[0]}</label>`).join('')}</div>
+ <h2>난이도</h2>${seg('diff',S.diff,[[3,'3'],[4,'4'],[5,'5'],[6,'6']])}<p class="sub">${S.diff<5?'14, 15번에 묘사와 질문하기가 나와요. IH 준비용이에요.':'14, 15번에 과거 비교와 사회 이슈가 나와요. AL 준비용이에요.'}</p>
+ <button class="full big pri" data-a="mstart" data-v="1">전체 15문항 시작 (40분)</button><button class="full big" style="margin-top:8px" data-a="mstart" data-v="0">짧게 3문항 (8분)</button>`};
+const mockRes=()=>{const r=M.a.map(a=>({...a,an:analyze(a.text||'',a.sec,a.q.ty)})),ans=r.filter(a=>a.an.n),avg=ans.length?Math.round(ans.reduce((s,a)=>s+a.an.n,0)/ans.length):0;
+ return top_('모의고사 결과')+`<section class="band"><h1>${ans.length}/${r.length}문항 답변, 평균 ${avg}단어</h1><p>이번 단계 목표는 문항당 ${GOAL[stage()].w}단어예요.</p></section>
+ <div class="row" style="margin-top:14px"><button class="g pri big" data-a="mcopy">전체 AI 분석 요청문 복사</button>${S.gkey?'<button class="g big" data-a="mai">AI 분석 받기</button>':''}</div><div id="mfb"></div>
+ <h2>문항별 점검</h2>${r.map((a,i)=>`<details><summary>${i+1}. ${esc(tpn(a.q.tp))} · ${TYPES[a.q.ty]} <span class="sub">${a.an.n}단어 · ${mmss(a.sec||0)}</span></summary><div><p class="en"><b>${esc(a.q.q)}</b></p><p class="ko">${esc(a.q.k)}</p>${a.text?`<p class="en">${esc(a.text)}</p>`:''}${a.url?`<audio controls src="${a.url}"></audio>`:''}${a.an.n?anHTML(a.an):'<p>받아쓴 답변이 없어요.</p>'}${a.q.ln?`<button data-a="go" data-v="s-${a.q.id}">이 스크립트 연습하기</button>`:''}</div></details>`).join('')}<button class="full big" style="margin-top:16px" data-a="mreset">새 모의고사</button>`};
+async function mStop(){if(!Mic.on||!M)return;clearInterval(M.tk);const a=M.a[M.i],r=await Mic.stop();a.sec=r.sec;if(r.text)a.text=r.text;if(r.blob){if(a.url)URL.revokeObjectURL(a.url);a.url=URL.createObjectURL(r.blob)}}
+function mEnd(){clearInterval(mt);hush();M.res=true;M.a.forEach(a=>{if(a.text?.trim()){S.hist.unshift({d:day(),id:a.q.id,q:a.q.q,ty:a.q.ty,text:a.text,sec:a.sec||0,n:norm(a.text).length});bump('s')}});S.hist.length=Math.min(S.hist.length,150);save();render()}
+/* 기록, 추가, 설정, 안내 */
+V.hist=()=>{const H=S.hist,r=H.slice(0,14).reverse(),mx=Math.max(60,...r.map(x=>x.n));return top_('내 답변 기록','home')+(H.length?`<h2>최근 답변 길이</h2>${r.map(x=>`<div class="skill"><span>${x.d.slice(5).replace('-','/')} ${TYPES[x.ty]||''}</span><div class="bar"><i style="width:${x.n/mx*100}%"></i></div><b>${x.n}</b></div>`).join('')}<h2>답변</h2>${H.map((x,i)=>`<details><summary>${x.d.slice(5).replace('-','/')} · ${esc(x.q.slice(0,60))}</summary><div><p class="en">${esc(x.text)}</p>${anHTML(analyze(x.text,x.sec,x.ty))}<div class="row"><button data-a="hcopy" data-v="${i}">AI 요청문 복사</button><button data-a="hdel" data-v="${i}">삭제</button></div></div></details>`).join('')}`:'<div class="box"><p>아직 저장된 답변이 없어요.</p><button class="pri" data-a="go" data-v="scripts">스크립트 고르러 가기</button></div>')};
+V.add=()=>top_('자료 추가','home')+`<h2 style="margin-top:8px">표현 넣기</h2><p class="sub">한 줄에 하나씩 <b>영어 = 뜻 = 예문</b> 형식으로 쓰세요. 예문은 없어도 돼요.</p><textarea id="ac" placeholder="run into = 우연히 마주치다 = I ran into an old friend."></textarea><button class="pri" style="margin-top:8px" data-a="addc">표현 추가</button>
+ <h2>스크립트 넣기</h2><div class="row"><div class="g"><label for="at">주제</label><select id="at">${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join('')}</select></div><div class="g"><label for="ay">유형</label><select id="ay">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div></div><label for="aq">영어 질문</label><input id="aq"><label for="ae">영어 답변 (문장별로 자동으로 나눠요)</label><textarea id="ae" lang="en"></textarea><button class="pri" style="margin-top:8px" data-a="adds">스크립트 추가</button>
+ <h2>긴 자료를 한꺼번에 넣기</h2><p>1. 요청문을 복사해 Claude 같은 AI에 자료와 함께 보내세요.<br>2. 받은 JSON을 아래에 붙여넣으세요.</p><button data-a="jcopy">자료 변환 요청문 복사</button><textarea id="aj" style="margin-top:8px" placeholder='{"cards":[...],"scripts":[...]}'></textarea><button class="pri" style="margin-top:8px" data-a="addj">붙여넣은 자료 추가</button>`;
+V.set=()=>top_('설정과 백업','home')+`<label for="lv">현재 예상 등급</label><select id="lv" data-c="lv">${LV.map((x,i)=>`<option value="${i}" ${S.lv==i?'selected':''}>${i==2?'NM~NH':x}</option>`).join('')}</select><label for="goal">목표 등급</label><select id="goal" data-c="goal">${[5,6,7,8].map(i=>`<option value="${i}" ${S.goal==i?'selected':''}>${LV[i]}</option>`).join('')}</select><label for="exam">시험일</label><input id="exam" type="date" data-c="exam" value="${esc(S.exam)}">
+ <h2>항목별 점수</h2><p class="sub">레벨테스트를 다시 보면 고쳐 적으세요.</p>${Object.entries(S.scores).map(([k,v],i)=>`<div class="skill" style="grid-template-columns:110px 90px"><label for="sc${i}" style="margin:0">${esc(k)}</label><input id="sc${i}" type="number" min="0" max="100" data-c="score" data-k="${esc(k)}" value="${+v}"></div>`).join('')}
+ <h2>음성</h2><label for="rate">읽어 주는 속도 <span id="rv">${S.rate}배</span></label><input id="rate" type="range" min="0.6" max="1.2" step="0.05" data-c="rate" value="${S.rate}" style="width:100%"><button data-a="say" data-v="Let me see. How can I explain this?">들어 보기</button>
+ <label for="mode">말하기 방식</label><select id="mode" data-c="mode">${[['auto','자동 (휴대폰은 받아쓰기, PC는 둘 다)'],['stt','받아쓰기만'],['rec','녹음만'],['both','받아쓰기와 녹음 동시에']].map(([v,t])=>`<option value="${v}" ${S.mode==v?'selected':''}>${t}</option>`).join('')}</select><p class="sub">이 화면: 받아쓰기 ${SR?'지원':'안 됨'}, 녹음 ${canRec()?'지원':'안 됨'}. 안드로이드는 둘을 동시에 쓰면 한쪽이 끊길 수 있어요.</p>
+ <h2>AI 연결 (선택)</h2><p class="sub">Gemini API 키를 넣으면 앱 안에서 바로 피드백을 받아요. 무료 등급에 보낸 내용은 구글의 제품 개선에 쓰일 수 있어요. 키는 이 기기에만 저장되고 백업에는 들어가지 않아요. 키가 없어도 요청문 복사는 됩니다.</p><label for="gkey">API 키</label><input id="gkey" type="password" autocomplete="off" data-c="gkey" value="${esc(S.gkey)}"><label for="gmodel">모델</label><div class="row"><input id="gmodel" class="g" data-c="gmodel" value="${esc(S.gmodel)}" list="gl" style="width:auto"><datalist id="gl"></datalist><button data-a="glist">목록 불러오기</button></div><div id="gout"></div>
+ <h2>백업</h2><p class="sub">기록은 이 브라우저에만 있어요. 브라우저 데이터를 지우면 사라지니 가끔 백업하세요.</p><div class="row"><button data-a="bfile">파일로 저장</button><button data-a="bcopy">글로 복사</button></div><label for="bfi">백업 파일 불러오기</label><input id="bfi" type="file" accept=".json,application/json" data-c="bfi"><label for="btx">또는 복사한 백업 붙여넣기</label><textarea id="btx" style="min-height:70px"></textarea><button data-a="bimp" style="margin-top:8px">불러오기</button><p class="sub">불러오면 지금 기록을 덮어써요.</p>`;
+V.guide=()=>top_('시험 안내와 전략','home')+`<section class="band"><h1>긴 답변보다 이어지는 답변</h1><p>IH는 연결된 문단으로 과거를 말하되 가끔 무너지는 수준, AL은 끝까지 유지하는 수준이에요.</p></section>
+ <h2>시험 구성</h2><ul><li>본시험 40분, 오리엔테이션 약 20분</li><li>12~15문항, 문항별 시간 제한 없음</li><li>질문은 두 번까지 들을 수 있음</li><li>응시 후 25일이 지나야 다시 볼 수 있음</li></ul>
+ <h2>15문항 흐름</h2><p class="sub">보내주신 오픽미 31회분에 나온 형식이에요.</p><ul><li><b>1</b> 자기소개</li><li><b>2~4, 5~7, 8~10</b> 한 주제로 묘사, 루틴 또는 비교, 경험</li><li><b>11~13</b> 상황극: 질문하기, 문제 해결, 비슷한 경험</li><li><b>14~15</b> IH 자료는 묘사와 질문하기, AL 자료는 비교와 이슈</li></ul>
+ <h2>난이도 고르기</h2><p>ACTFL 자료에는 Form 2가 최대 IH, Form 3이 최대 AL로 나와요. 다만 한국 시험의 1~6단계가 어느 Form에 연결되는지는 공개되지 않았어요.</p><ul><li><b>IH 목표</b>: 메모해 두신 대로 4단계로 시작하고, 7번 뒤 재조정에서 버틸 만하면 비슷하거나 어려운 질문</li><li><b>AL 도전</b>: 5단계 이상이 흔한 선택이에요. 14, 15번 비교와 이슈를 준비한 뒤에 올리세요.</li></ul>
+ <h2>설문 고르기</h2><p>같은 이야기를 돌려쓸 수 있는 주제로 묶으세요. 이 앱은 영화, 음악, 카페, 공원과 걷기, 국내여행, 집에서 보내는 휴가를 기준으로 짰어요. 고르지 않은 주제도 돌발로 나올 수 있어요.</p>
+ <h2>어디에나 쓰는 4단계 틀</h2><ol><li><b>도입</b><br><span class="en">You asked about ___, right? Well, my favorite ___ is ___.</span></li><li><b>배경</b><br><span class="en">There are a few reasons why I love it. First of all, it's ___. Plus, ___.</span></li><li><b>하이라이트</b><br><span class="en">Looking back, I remember when I ___. To be honest, I was so ___.</span></li><li><b>마무리</b><br><span class="en">So yeah, that's why ___ means a lot to me.</span></li></ol>
+ <h2>유형별 패턴 이어 쓰기</h2><p class="sub">강지완오픽TV 만능패턴 영상의 흐름을 참고해 겹치는 틀은 합치고 예문은 새로 썼어요.</p>${Object.keys(CHAIN).map(t=>`<details><summary>${TYPES[t]}</summary><div>${chain(t).map(p=>`<p class="en">${slot(p.f)}<br><span class="ko">${esc(p.k)}</span></p>`).join('')}</div></details>`).join('')}
+ <h2>돌려쓰는 경험 이야기 4개</h2><ul><li><b>비가 와서 계획이 틀어진 날</b>: 콘서트, 여행, 공원, 날씨</li><li><b>기기가 고장 난 날</b>: 기술, 전자기기, 집, 학교</li><li><b>잘못 받은 물건</b>: 쇼핑, 카페, 음식점, 인터넷</li><li><b>우연히 만난 옛 친구</b>: 카페, 교통, 휴가, 자유시간</li></ul>
+ <h2>메모에서 고쳐 넣은 표현</h2><details><summary>원래 메모와 다른 부분 보기</summary><div><ul>${[['On the contrast','In contrast'],['Belive or not','Believe it or not'],["Now that I've tried about it","Now that I've tried it"],['Myriads of','A myriad of (말할 때는 tons of가 자연스러움)'],['The more frustrate we are','The more frustrated we are'],['Something went wrong','Something went wrong with + 대상'],['trynna, tryna','trying to (시험에서는 또박또박)'],['It really hit me = 감동했다','확 와닿았다, 실감 났다'],['Come to mind = 다시 생각하다','(생각이) 떠오르다'],['Frustrating = 실망스러운','답답하게 하는 (실망은 disappointing)'],['At the end of the day = 하루가 저물 때처럼','결국, 가장 중요한 건'],['RDJ won an Oscar for his incredible career','won an Oscar for his role in Oppenheimer (남우조연상)']].map(([a,b])=>`<li><span class="sub">${a}</span><br><b>${b}</b></li>`).join('')}</ul></div></details>
+ <h2>출처</h2><ul><li><a href="https://www.opic.or.kr">OPIc 공식 홈페이지</a>: 일정과 규정은 접수 전에 여기서 다시 확인하세요.</li><li><a href="https://wikidocs.net/471224">시험 구조와 세팅 정리 (위키독스)</a>: 공식 문서를 인용한 구성, Form, 재응시 정보</li><li><a href="https://fi.byu.edu/opi-level-descriptions">ACTFL 등급 설명 (BYU)</a>: IH와 AL의 차이</li></ul>`;
+/* ===== 라우터 ===== */
+const NAV=[['home','home','오늘'],['scripts','book','스크립트'],['cards','card','표현'],['drill','drill','훈련'],['mock','mic','모의고사']];
+let last='';
+function render(){const h=location.hash.slice(1)||'home';let[,r,id,st]=h.match(/^(s)-(.+?)(?:-([1-4]))?$/)||[,h];if(!V[r])r='home';
+ $('#app').innerHTML=V[r](id,st);const tab={s:'scripts',hist:'home',add:'home',set:'home',guide:'home'}[r]||r;
+ $('#nav').innerHTML=NAV.map(([v,i,t])=>`<button data-a="go" data-v="${v}" ${tab==v?'aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+ if(h!=last){scrollTo(0,0);last=h}}
+const cur=()=>{const m=location.hash.match(/^#s-(.+?)(?:-([1-4]))?$/);return m?{q:getQ(m[1]),st:+m[2]||1}:{}};
+addEventListener('hashchange',async()=>{hush();playing=-1;sc={};rev={};editing=false;clearInterval(tick);if(Mic.on){if(M&&!M.res)await mStop();else await Mic.stop()}render()});
+function playAll(i){const L=lines(cur().q);if(i>=L.length){playing=-1;render();return}playing=i;render();$('#l'+i)?.scrollIntoView({block:'center'});say(L[i].en,()=>{if(playing==i)playAll(i+1)})}
+const splitS=t=>(t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+["”']?|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(x=>/[a-z]/i.test(x));
+const str=(x,n=400)=>typeof x=='string'?x.replace(/\|/g,'/').trim().slice(0,n):'';
+function importJ(t){const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));let c=0,s=0;const have=new Set(CARDS().map(x=>x.en.toLowerCase()));
+ for(const x of Array.isArray(j.cards)?j.cards:[]){const en=str(x?.en,120),ko=str(x?.ko,120);if(en&&ko&&!have.has(en.toLowerCase())){have.add(en.toLowerCase());S.cc.push([en,ko,str(x.ex)]);c++}}
+ for(const x of Array.isArray(j.scripts)?j.scripts:[]){const ln=(Array.isArray(x?.lines)?x.lines:[]).map(l=>str(l?.en)&&`${'ibhe'.includes(l.s)&&l.s?.length==1?l.s:'b'}1|${str(l.en)}|${str(l.ko)}`).filter(Boolean);if(ln.length&&str(x.q)){S.cs.push(['c'+Date.now().toString(36)+s,Object.hasOwn(TOPICS,x.topic)?x.topic:'free',Object.hasOwn(TYPES,x.type)?x.type:'desc',str(x.q),str(x.k)||'직접 추가한 질문',ln]);s++}}
+ save();deck=null;return[c,s]}
+const backup=()=>JSON.stringify({...S,gkey:''});
+const restore=t=>{const o=JSON.parse(t);if(!o||!o.scores||!o.cards)throw 0;const k=S.gkey;S=good(o);S.gkey=k;
+ S.cs=S.cs.filter(a=>Array.isArray(a)&&/^c[a-z0-9]+$/.test(a[0])&&Object.hasOwn(TOPICS,a[1])&&Object.hasOwn(TYPES,a[2])&&Array.isArray(a[5]));S.cc=S.cc.filter(a=>Array.isArray(a)&&typeof a[0]=='string');S.hist=S.hist.filter(x=>x&&typeof x.text=='string'&&typeof x.q=='string'&&typeof x.d=='string').map(x=>({...x,n:+x.n||0,sec:+x.sec||0,ty:Object.hasOwn(TYPES,x.ty)?x.ty:'desc'}));for(const n in S.scores)S.scores[n]=+S.scores[n]||0;
+ deck=null;save();render();toast('백업을 불러왔어요.')};
+const A={
+ go:v=>go(v),tf:v=>{tf=v;render()},st:v=>go('s-'+cur().q.id+'-'+v),ko:()=>{showKo=!showKo;render()},say:v=>say(v),
+ one:v=>{playing=-1;say(lines(cur().q)[v].en)},all:()=>{if(playing>=0){hush();playing=-1;render()}else playAll(0)},rev:v=>{rev[v]=1;render()},edit:()=>{hush();playing=-1;editing=!editing;render()},
+ edsave:()=>{const q=cur().q,old=lines(q),t=$('#edt').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!t.length)return toast('문장을 한 줄 이상 쓰세요.');S.edit[q.id]=t.map((en,i)=>{const o=old.find(x=>plain(x.en)==en);return{en,ko:o?.ko||'',s:o?.s||old[Math.min(i,old.length-1)]?.s||'b'}});save();editing=false;render();toast('내 스크립트로 저장했어요.')},
+ edreset:()=>{delete S.edit[cur().q.id];save();editing=false;render()},edcopy:()=>{const q=cur().q;copy(`${RULE()}\n아래 스크립트를 내 이야기로 바꿔 줘. 먼저 내 상황을 한국어로 5가지만 물어보고, 내가 답하면 고쳐 줘. 쉬운 단어를 쓰고 문장 수는 비슷하게, 영어만 한 줄에 한 문장씩 출력해.\n\n[질문] ${q.q}\n\n${lines(q).map(x=>plain(x.en)).join('\n')}`)},
+ delown:()=>{const id=cur().q.id;S.cs=S.cs.filter(a=>a[0]!=id);save();go('scripts')},
+ fin:v=>{const{q}=cur();v=+v;const d=S.done[q.id]??=[];if(!d.includes(v))d.push(v);if(v==3||v==4)bump('l');save();if(v<4)go(`s-${q.id}-${v+1}`);else{toast('스크립트 하나를 끝냈어요.');go('scripts')}},
+ shadow:async v=>{if(Mic.busy)return;Mic.busy=true;try{const L=lines(cur().q),o=sc[v];if(o?.on){o.on=false;clearTimeout(o.t);const r=await Mic.stop();if(o.url)URL.revokeObjectURL(o.url);sc[v]={...(r.text?match(L[v].en,r.text):{}),url:r.blob&&URL.createObjectURL(r.blob)};if(!r.text&&!r.blob)toast('알아듣지 못했어요. 조금 크게 다시 말해 보세요.');render()}
+  else{for(const k in sc)if(sc[k].on){sc[k].on=false;await Mic.stop()}const k=await Mic.start();if(!k){await Mic.stop();return toast('이 화면에서는 마이크를 쓸 수 없어요. 소리 내어 읽고 넘어가세요.')}sc[v]={on:true,url:o?.url};render()}}finally{Mic.busy=false}},
+ mic:micToggle,an:()=>{P.text=$('#ptx').value;if(!P.text.trim())return toast('먼저 말하거나 답변을 적으세요.');P.an=analyze(P.text,P.sec,P.q.ty);saveAns();$('#pan').innerHTML=anHTML(P.an)},
+ fbcopy:()=>{P.text=$('#ptx').value;if(!P.text.trim())return toast('먼저 말하거나 답변을 적으세요.');saveAns();copy(fbPrompt(P.q,P.text,P.sec))},
+ fbai:async(v,b)=>{P.text=$('#ptx').value;if(!P.text.trim()&&!P.blob)return toast('먼저 말하거나 답변을 적으세요.');const me=P;b.disabled=true;b.textContent='받는 중';try{me.fb=await gemini(fbPrompt(me.q,me.text,me.sec),me.blob);if(me===P){saveAns();if($('#pfb'))$('#pfb').innerHTML=`<h2>AI 피드백</h2><div class="box fb">${esc(me.fb)}</div>`}}catch(e){toast(e.message=='Failed to fetch'?'연결하지 못했어요. 인터넷을 확인하세요.':e.message)}b.disabled=false;b.textContent='AI 피드백 받기'},
+ ct:v=>{ct=v;render()},cf:v=>{cf=v;render()},flip:()=>{if(!flip){flip=true;render()}},more:()=>{mkDeck();if(!deck.length)toast('지금 볼 카드가 없어요.');render()},
+ gr:v=>{const c=deck[ci],b=(S.cards[c.en]||[0])[0],n=v=='2'?Math.min(5,b+1):v=='1'?Math.max(1,b):0;S.cards[c.en]=[n,day(v=='0'?0:v=='1'?1:iv[n])];if(v=='0')deck.push(c);ci++;flip=false;bump('c');render()},
+ delcard:v=>{S.cc=S.cc.filter(a=>a[0]!=v);delete S.cards[v];deck=null;save();render()},
+ pg:v=>{pg=v;di=null;render()},dr:v=>{pg='전체';dk=v;di=null;go('drill')},dk:v=>{dk=v;di=null;render()},ds:()=>{dl=$('#dtx').value;ds=true;render()},dg:v=>{const k=dk+di;S.dr[k]=v=='1'?(S.dr[k]||0)+1:Math.max(-1,(S.dr[k]||0)-1);bump('d');nextD();render()},
+ diff:v=>{S.diff=+v;save();render()},mstart:v=>{const f=v=='1';if(P?.url)URL.revokeObjectURL(P.url);P=null;M={full:f,hard:S.diff>=5,i:0,end:Date.now()+(f?40:8)*6e4,a:build(f,S.diff>=5).map(q=>({q,pl:0,text:''}))};clearInterval(mt);mt=setInterval(async()=>{const e=$('#mt');if(e)e.textContent=mmss(left()/1000);if(left()<=0&&M&&!M.res){clearInterval(mt);await mStop();toast('시간이 끝났어요.');mEnd()}},500);render();scrollTo(0,0)},
+ mq:()=>{const a=M.a[M.i];if(Mic.on)return toast('답변을 먼저 끝내세요.');if(a.pl>=2)return;a.text=$('#mtx').value;a.pl++;render();say(a.q.q,null,1)},msee:()=>{const a=M.a[M.i];if(Mic.on)return toast('답변을 먼저 끝내세요.');a.text=$('#mtx').value;a.see=1;render()},
+ mrec:async()=>{if(Mic.busy)return;Mic.busy=true;try{const a=M.a[M.i];if(Mic.on){await mStop();render()}else{a.text='';$('#mtx').value='';const k=await Mic.start(t=>{const x=$('#mtx');if(x&&Mic.on){a.text=t;x.value=t}});if($('#mrb'))$('#mrb').textContent='답변 끝내기';if(!k)toast('시간만 재고 있어요. 아래 칸에 키보드 마이크로 말하세요.');clearInterval(M.tk);M.tk=setInterval(()=>{const c=$('#mclk');if(c&&Mic.on)c.textContent=mmss((Date.now()-Mic.t0)/1000)},500)}}finally{Mic.busy=false}},
+ mnext:async()=>{if(Mic.busy)return;Mic.busy=true;try{const a=M.a[M.i];if(Mic.on){await mStop();if(!a.text)a.text=$('#mtx').value}else a.text=$('#mtx').value;hush();if(M.i+1>=M.a.length)return mEnd();M.i++;if(M.full&&M.i==7)M.adj=true;render();scrollTo(0,0)}finally{Mic.busy=false}},
+ adj:v=>{const h=v=='1'?true:v=='-1'?false:M.hard;if(h!=M.hard){M.hard=h;tail(h,M.a.slice(0,13).map(a=>a.q.tp)).forEach((q,i)=>M.a[13+i]={q,pl:0,text:''})}M.adj=false;render()},
+ mquit:async()=>{if(!M.quit){M.quit=true;return toast('한 번 더 누르면 여기까지의 결과를 보여 드려요.')}await mStop();const x=$('#mtx');if(x&&!M.a[M.i].text)M.a[M.i].text=x.value;mEnd()},mreset:()=>{M.a.forEach(a=>a.url&&URL.revokeObjectURL(a.url));M=null;render()},mcopy:()=>copy(mockPrompt(M.a)),
+ mai:async(v,b)=>{b.disabled=true;b.textContent='받는 중';try{const t=await gemini(mockPrompt(M.a));if($('#mfb'))$('#mfb').innerHTML=`<div class="box fb">${esc(t)}</div>`}catch(e){toast(e.message)}b.disabled=false;b.textContent='AI 분석 받기'},
+ hcopy:v=>{const x=S.hist[v];copy(fbPrompt(x,x.text,x.sec))},hdel:v=>{S.hist.splice(v,1);save();render()},
+ addc:()=>{const l=$('#ac').value.split('\n').map(x=>x.split(/\s*[=\t|]\s*/)).filter(x=>x[0]?.trim()&&x[1]?.trim());if(!l.length)return toast('영어 = 뜻 형식으로 써 주세요.');const[c]=importJ(JSON.stringify({cards:l.map(([en,ko,ex])=>({en,ko,ex:ex||''}))}));$('#ac').value='';toast(c?`표현 ${c}개를 추가했어요.`:'이미 있는 표현이에요.')},
+ adds:()=>{const s=splitS($('#ae').value),q=$('#aq').value.trim();if(!s.length||!q)return toast('질문과 답변을 모두 쓰세요.');importJ(JSON.stringify({scripts:[{topic:$('#at').value,type:$('#ay').value,q,k:'직접 추가한 질문',lines:s.map((en,i)=>({s:i==0?'i':i==s.length-1?'e':i<s.length/2?'b':'h',en,ko:''}))}]}));tf='path';go('scripts');toast('스크립트를 추가했어요.')},
+ jcopy:()=>copy(jsonPrompt),addj:()=>{try{const[c,s]=importJ($('#aj').value);toast(`표현 ${c}개, 스크립트 ${s}개를 추가했어요.`);if(c+s)$('#aj').value=''}catch(e){toast('JSON 형식이 맞지 않아요. AI 답변 전체를 다시 붙여넣어 보세요.')}},
+ glist:async()=>{if(!S.gkey)return toast('API 키를 먼저 넣으세요.');try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':S.gkey}}),j=await r.json();if(!r.ok)throw Error(j.error?.message||'오류');const m=j.models.filter(x=>x.supportedGenerationMethods?.includes('generateContent')).map(x=>x.name.replace('models/','')).filter(x=>/^gemini/.test(x));$('#gout').innerHTML=`<label for="gsel">쓸 모델</label><select id="gsel" data-c="gsel"><option value="">고르세요</option>${m.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}catch(e){toast('목록을 못 불러왔어요: '+e.message)}},
+ bfile:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download='opic-backup-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},bcopy:()=>copy(backup()),bimp:()=>{try{restore($('#btx').value)}catch(e){toast('백업 내용이 맞지 않아요.')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='ptx'&&P)P.text=t.value;if(t.id=='mtx'&&M&&!M.res)M.a[M.i].text=t.value;if(t.id=='cq'){cq=t.value;const F=CARDS().filter(c=>(cf=='전체'||c.c==cf)&&(c.en+c.ko).toLowerCase().includes(cq.toLowerCase()));$('#clist').innerHTML=F.map(cardRow).join('')||'<p>찾는 표현이 없어요.</p>'}if(t.id=='rate')$('#rv').textContent=t.value+'배'});
+document.addEventListener('change',async e=>{const t=e.target,c=t.dataset.c;if(!c)return;
+ if(c=='surv'){S.survey=$$('[data-c=surv]:checked').map(x=>x.value);save()}else if(c=='score'){S.scores[t.dataset.k]=Math.max(0,Math.min(100,+t.value||0));save()}
+ else if(c=='view'){S.view=+t.value;sc={};rev={};save();render()}else if(c=='bfi'){try{restore(await t.files[0].text())}catch(e){toast('백업 파일이 맞지 않아요.')}}
+ else if(c=='gsel'){if(t.value){S.gmodel=t.value;$('#gmodel').value=t.value;save()}}
+ else{S[c]=/^(lv|goal|rate)$/.test(c)?+t.value:t.value.trim();if(c=='lv')S.view=0;save();toast('저장했어요.')}});
+addEventListener('pagehide',()=>{hush();if(Mic.on)Mic.stop()});
+render();
+}
+</script></body></html>
